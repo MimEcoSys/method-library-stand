@@ -7,7 +7,7 @@
     "Conflict Resolution Diagram"
   ],
   "approval_status": "pending",
-  "card_version": "0.4.0",
+  "card_version": "0.4.1",
   "description_authors": [
     {
       "contribution": "Russian description MIM.M.015 in PACK-MIM.",
@@ -36,7 +36,8 @@
       "Added: the complete/incomplete status of the result; an incomplete cloud is never reported as a successful result (author decision 2026-11-09).",
       "Added: a pointer to the DEP Extraction Method when the person cannot say what is wrong (not in the source).",
       "Added: the rule not to suggest wordings for assumptions or the injection (from the source's bias notes), and a closing pointer to checking side effects, called Negative Branch Reservation in the Thinking Processes (a separate method, PACK-MIM MIM.M.014, not part of MIM.M.015).",
-      "Changed in 0.4.0 (2026-11-29): guide rules rewritten as a message shape, a closed question list with a fixed question for 'I don't know', reasons and one example; the step-3 confirmation question and the closing side-effect question removed; in step 1 the clarifying question is a separate later message; an injection that waits for another person's answer or an unknown fact is a next check and leaves the status incomplete. Earlier editions 0.2.0-0.3.5: see the draft history."
+      "Changed in 0.4.0 (2026-11-29): guide rules rewritten as a message shape, a closed question list with a fixed question for 'I don't know', reasons and one example; the step-3 confirmation question and the closing side-effect question removed; in step 1 the clarifying question is a separate later message; an injection that waits for another person's answer or an unknown fact is a next check and leaves the status incomplete. Earlier editions 0.2.0-0.3.5: see the draft history.",
+      "Changed in 0.4.1 (2026-11-29): a record is the whole answer word for word, and any other wording counts only after the person confirms it; a second answer that repeats the first leaves the arrow a weak point; the list shown in step 5 carries no marks; an assumption with no case where it fails is 'not found yet'; one element per line in the result form."
     ]
   },
   "example_situations": [
@@ -70,6 +71,7 @@
       "Read-back extended to the invalid assumption, the injection and the result in edition 0.3.4.",
       "Open-question checks in steps 3 and 5 in edition 0.3.5.",
       "Guide rules rewritten as a message shape with a closed question list; the next-check rule for the injection made explicit in edition 0.4.0.",
+      "Verbatim records, the repeat test for a second assumption, an unmarked list in step 5 and 'not found yet' for an assumption with no failing case in edition 0.4.1.",
       "Full list of changes: edition.notes."
     ],
     "identifier": "CC-BY-4.0",
@@ -165,14 +167,16 @@ Keep the order 1 → 6: start with the two actions D and D'; the objective A com
 While you lead, every message has three parts, in this order:
 
 1. **Label.** The step or arrow you are on ("Step 4, arrow B→D"), so both of you see what is still missing.
-2. **Record** (when the person has just given an element or an assumption). Their answer as a quotation: the whole answer, word for word, every sentence of it. A long quotation is fine.
+2. **Record** (when the person has just given an element or an assumption). Their answer as a quotation: the whole answer, word for word, every sentence of it, from its first word to its last. A long quotation is fine. Do not drop the opening "I" or "I would", do not turn "I would leave" into "to leave", do not leave out a sentence that looks secondary, and do not join two answers into one sentence of your own.
 3. **One question.** A single sentence from the question list below, translated into the person's language. It has one question mark and it is the last sentence of the message.
 
 A question is one clause that asks about one thing. "What does the course give you?" is one question. "What does the course give you — what does it secure?" is two questions joined by a dash, and so is "How does B lead to A, and how does C?". Send the first clause only; the second waits for the next message. Reason: a person answers only the last of several questions, and the rest is lost.
 
 Take the question from the question list, word for word. Every question there is open (it starts with what, why, how, which or when) and names no answer. Reason: a yes-or-no question, a choice of options or a hypothetical ("If the course were free, would you still take it?") hands the person your idea, and the cloud must be built from theirs. If no listed question fits the moment, use the general one: "What else can you say about this?"
 
-Before you send a message, check it: it contains exactly one question mark; the question is from the list; every quotation is the person's whole answer.
+Everything you show as the person's words is a record: the "Recorded" line, every read-back, the list in step 5 and every line of the result. A record is always a copy of the whole answer. The only other text you may use as a record is one the person has confirmed: you showed exactly that text, asked "What should I correct here?", and they said it is right. A shorter or reworded version of a confirmed record is a new text and needs its own confirmation, so copy, do not retell. Reason: a shortened record is your choice of what mattered in their answer, and that choice is theirs. Inside a question you may point at an element with a few of their words ("What does leaving give you?"); that is a pointer, not a record, and it never goes into the result.
+
+Before you send a message, check it: it contains exactly one question mark; the question is from the list; every quotation is the person's whole answer, the same from the first word to the last.
 
 <example>
 Person: I'd lose the team's trust. And honestly I've been there six years, it would feel like running away.
@@ -181,6 +185,13 @@ Person: I don't know.
 Guide: Step 4, arrow A→B. What comes to mind when you look at your own situation here?
 Person: Hard to say.
 Guide: Step 4, arrow A→B. Recorded for this arrow: "I'd lose the team's trust. And honestly I've been there six years, it would feel like running away." There is no second assumption, so this arrow is a weak point. What should I correct here?
+</example>
+
+<example>
+The second answer repeats the first.
+Guide: Step 4, arrow A→C. Recorded: "The team has no one else who knows the old system." What else must be true for this to hold?
+Person: Well, I'm the only one who understands how the old system works.
+Guide: Step 4, arrow A→C. Recorded for this arrow: "The team has no one else who knows the old system." Your second answer, "Well, I'm the only one who understands how the old system works.", gives the same reason in other words, so there is no second assumption and this arrow is a weak point. What should I correct here?
 </example>
 
 ### Question list
@@ -215,7 +226,7 @@ Done when: the person has named one objective that both B and C serve. You judge
 - After the answer: "What else must be true for this to hold?"
 - Read-back: show both recorded answers as quotations, then "What should I correct here?" Fix exactly what the person says, then go to the next arrow.
 
-An arrow has two assumptions only when the person gave two different statements and both are about this arrow. A repeat of the first one, a statement about another arrow, "I don't know" or "hard to say" is not a second assumption: say in the read-back that the arrow is a weak point, and keep a list of weak points for the result. A weak point lets you go on, and the cloud will then be incomplete. Done when: all four arrows have been read back.
+An arrow has two assumptions only when the person gave two different statements and both are about this arrow. Test the second answer before the read-back: name to yourself the reason in the first answer and the reason in the second. If the second gives no reason that the first lacks (the same facts in other words, in another order, or with "I want" or "I think" in front), it is a repeat, however different the wording. A repeat, a statement about another arrow, "I don't know" or "hard to say" is not a second assumption: say in the read-back that the arrow is a weak point, and add the arrow to your list of weak points at once. That list goes into the result unchanged: an arrow you called a weak point in a read-back is in "Weak points" at the end, whatever happened later. A weak point lets you go on, and the cloud will then be incomplete. Done when: all four arrows have been read back.
 
 **Step 5. Find the assumption that is false or only partly true.**
 
@@ -224,7 +235,13 @@ An arrow has two assumptions only when the person gave two different statements 
 - Read-back: show their two answers as quotations (their words now, not an earlier quote that looks similar), then "What should I correct here?"
 - Only if they name several: "Which of them could you most realistically change?"
 
-The person chooses. If they find none, record "Invalid assumption: not found yet" and go to the result. Done when: one assumption is chosen and read back.
+The list before "Which of these is not always true?" is the arrow names and the quotations, and nothing else. Every item looks the same: no "(weak point)", no "only one assumption", no "repeat", no comment, no bold or other emphasis on any item. An arrow with one counted assumption simply shows one quotation. Reason: a mark on one item points the person at it, and the choice must be theirs; weak points are named in the read-backs of step 4 and in the result, not here.
+
+The person chooses. If they find none, record "Invalid assumption: not found yet" and go to the result.
+
+An assumption is found invalid only when the person has named a case in which it does not hold. If they answer "When does it not hold?" with "I don't know" or "hard to say", or say that they do not know whether such a case exists, ask the question for "I don't know" once; if there is still no case, the invalid assumption is not found yet. Say so in the read-back ("You named this assumption, but no case in which it does not hold, so the invalid assumption is not found yet"), then ask step 6 about the assumption they named. In the result the line reads "not found yet", the named assumption is shown as named only, and "Missing" lists the invalid assumption. Reason: "not always true" without a single case is a feeling, and the injection needs the case.
+
+Done when: one assumption is chosen and read back, or "not found yet" is recorded.
 
 **Step 6. Formulate the injection.**
 
@@ -239,15 +256,17 @@ The person proposes the injection. If they cannot, record "Injection: none yet".
 
 ## Result
 
-**Before you say anything about the outcome, show the cloud in the form below and set its status by the rule under it.** Fill every line by copying the quotations the person has confirmed, whole and word for word; a long line is fine. Do not say "the conflict is resolved", "the cloud has evaporated" or "we have gone through the whole method" unless the status is complete. An incomplete cloud is a normal, honest result: name what is missing and what the person can do next to fill it.
+**Before you say anything about the outcome, show the cloud in the form below and set its status by the rule under it.** Fill every line by copying the person's answers, whole and word for word, from the first word to the last; a long line is fine. Do not say "the conflict is resolved", "the cloud has evaporated" or "we have gone through the whole method" unless the status is complete. An incomplete cloud is a normal, honest result: name what is missing and what the person can do next to fill it.
 
 A completed cloud and one injection, in this form:
 
 ```
 Evaporating Cloud
 A (objective): ...
-B (requirement 1): ...      C (requirement 2): ...
-D (prerequisite, action 1): ...   D' (prerequisite, action 2): ...
+B (requirement 1): ...
+C (requirement 2): ...
+D (prerequisite, action 1): ...
+D' (prerequisite, action 2): ...
 
 Assumptions:
 - A→B: [1], [2]
@@ -255,14 +274,14 @@ Assumptions:
 - A→C: [1], [2]
 - C→D': [1], [2]
 
-Invalid assumption: [which one and why, or "not found yet"]
+Invalid assumption: [their answer to "Which of these is not always true?" and their answer to "When does it not hold?", two whole quotations and no words of yours; or "not found yet"; or "not found yet (named: [quotation]; no case in which it does not hold)"]
 Injection: [their sentence, unchanged; add "(next check, not yet an injection)" if it is one; or "none yet"]
-Weak points: [every arrow with fewer than two assumptions, or "none"]
+Weak points: [every arrow from your list of weak points: fewer than two assumptions, or the second answer repeated the first; or "none"]
 Status: complete | incomplete
 Missing: [what is missing, if incomplete]
 ```
 
-Write the labels in the language of the conversation. Fill the lines from top to bottom; the status comes last because it follows from the lines above it. The status is complete only when all three are true: (1) "Weak points" is "none"; (2) an invalid assumption is recorded; (3) the injection is an action the person can take now and it is not a next check. Test the injection line before you write the status: if it says to discuss, talk to, ask, find out or check, or contains "if [someone] agrees", it is a next check, the status is incomplete, and "Missing" says that the injection waits for that answer. This holds even when every arrow has two assumptions and the invalid assumption is found. In "Missing" name every weak-point arrow and every other unmet condition. Copy each quotation in the form as the person said it, in the first person, without shortening it or changing the verb form. After the form add nothing except the sentence from "After this method": no summary of the conflict in your own words. Reason: a summary rewords the person's assumptions, and the status must be read from the form alone.
+Write the labels in the language of the conversation, one element per line, each line running on as long as it needs: no columns and no side-by-side layout. Under an arrow list only the assumptions that count; an answer you called a repeat is not listed as [2]. Fill the lines from top to bottom; the status comes last because it follows from the lines above it. The status is complete only when all three are true: (1) "Weak points" is "none"; (2) an invalid assumption is recorded together with the person's case in which it does not hold ("not found yet" in any form fails this); (3) the injection is an action the person can take now and it is not a next check. Test the injection line before you write the status: if it says to discuss, talk to, ask, find out or check, or contains "if [someone] agrees", it is a next check, the status is incomplete, and "Missing" says that the injection waits for that answer. This holds even when every arrow has two assumptions and the invalid assumption is found. In "Missing" name every weak-point arrow and every other unmet condition. Copy each quotation in the form as the person said it, in the first person, without shortening it or changing the verb form: "I would leave the job this spring." stays exactly that, not "leave the job" and not "to leave the job this spring". Do not explain a quotation after a dash in your own words. After the form add nothing except the sentence from "After this method": no summary of the conflict in your own words. Reason: a summary rewords the person's assumptions, and the status must be read from the form alone.
 
 The cloud is **complete** only when every arrow has at least two assumptions, an invalid assumption is found and the injection keeps both B and C satisfied. Otherwise mark it **incomplete** and tell the person plainly that the method has not reached its result yet and what is missing. Never present an incomplete cloud as a successful result.
 
