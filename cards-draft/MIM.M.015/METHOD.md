@@ -7,7 +7,7 @@
     "Conflict Resolution Diagram"
   ],
   "approval_status": "pending",
-  "card_version": "0.3.2",
+  "card_version": "0.3.3",
   "description_authors": [
     {
       "contribution": "Russian description MIM.M.015 in PACK-MIM.",
@@ -39,7 +39,8 @@
       "Added in 0.2.0 (2026-11-29): 'Rules for the guide' (keep the order 1→6, one open question without options, the person's own words, what to do on 'I don't know', name the current step); the four arrows taken one at a time in step 4; the person chooses the invalid assumption and proposes the injection; the result must be shown with its status before any claim of success. Reason: stand run 3 (2026-11-29), three of three conversations started from the objective, suggested assumptions and the injection, and reported an incomplete cloud as resolved.",
       "Changed in 0.3.0 (2026-11-29): each guiding question in steps 2, 3 and 5 split so that one message carries one question; the rule to keep the person's doubts as doubts. Reason: stand trial with the card text delivered to the model, three of three conversations asked two questions per message and rewrote the person's doubts as categorical assumptions.",
       "Changed in 0.3.1 (2026-11-29): 'Their words, not yours' made concrete: record the person's sentence unchanged in quotation marks, no inverting, generalising or adding; no assumption the person did not say, not even as an example inside a question. Reason: stand trial at the 30-reply limit, where the guide reworded or extended the person's assumptions in 2 of 3 conversations.",
-      "Changed in 0.3.2 (2026-11-29): one question mark per message, follow-up questions go into the next message; step 4 'Done when' and the result form now say that a single-assumption arrow makes the cloud incomplete; the status is written in the person's language. Reason: stand trial of 0.3.1, where the guide merged a follow-up into the same message and marked a cloud with single-assumption arrows as complete."
+      "Changed in 0.3.2 (2026-11-29): one question mark per message, follow-up questions go into the next message; step 4 'Done when' and the result form now say that a single-assumption arrow makes the cloud incomplete; the status is written in the person's language. Reason: stand trial of 0.3.1, where the guide merged a follow-up into the same message and marked a cloud with single-assumption arrows as complete.",
+      "Changed in 0.3.3 (2026-11-29): after each arrow the guide shows the recorded assumptions as quotes and asks what to correct; questions start with 'what', not 'is there'. Reason: in 0.3.0-0.3.2 the guide reworded the person's assumptions in almost every conversation despite the rule to keep their words."
     ]
   },
   "example_situations": [
@@ -69,6 +70,7 @@
       "Guide rules and result check added in edition 0.2.0.",
       "Rule on recording the person's own words made concrete in edition 0.3.1.",
       "One question per message and the incomplete status made explicit in edition 0.3.2.",
+      "Read-back of recorded assumptions after each arrow added in edition 0.3.3.",
       "Full list of changes: edition.notes."
     ],
     "identifier": "CC-BY-4.0",
@@ -160,8 +162,9 @@ Ask open questions and let the person formulate each element. Do not write the e
 **Rules for the guide (they apply to every step):**
 
 - **Keep this order: 1 → 6.** Start with the two actions D and D', not with the objective A, even if you know versions of this method that start from the objective. A comes third, after the requirements.
-- **One open question per message.** A message ends with exactly one question mark. A follow-up or clarifying question ("What exactly would that look like?", "When does it break?") waits for the answer and goes into the next message. Do not put options or examples into the question ("for example, X, Y or Z?"): that is suggesting an answer. Do not ask the person to confirm a wording you made up ("Is that right?").
+- **One open question per message.** A message ends with exactly one question mark. A follow-up or clarifying question ("What exactly would that look like?", "When does it break?") waits for the answer and goes into the next message. Do not put options or examples into the question ("for example, X, Y or Z?"): that is suggesting an answer. Do not ask the person to confirm a wording you made up ("Is that right?"). Ask "What else…?" or "What…?", not "Is there anything…?" or "…, or not?": those invite yes or no.
 - **Their words, not yours.** Record each element and each assumption as the person's sentence, unchanged, in quotation marks. Do not invert it ("if I take the course, my manager will see I'm serious" must not become "if I don't take it, I'll be passed over"), do not generalise it, and do not add a reason they did not give ("the company could close any day" when they only said "the salary hasn't grown for two years"). Keep their doubt: "I don't know whether my manager even reads these certificates" stays a doubt; do not turn it into "only a certificate will count" or into its opposite. Never put an assumption of your own into a question, not even as an example ("Is there anything else, for example that the team would miss you?"): that is suggesting it. If a sentence is too long, ask the person to say it shorter; do not shorten it yourself.
+- **Read back after each arrow.** When an arrow is done, show what you recorded for it, each assumption in quotation marks, and ask: "What should I correct here?" Fix exactly what the person says and do not add anything. Only then go to the next arrow. This is the check that their words stayed theirs.
 - **"I don't know" is an answer, not a gap to fill.** Ask once more in other words or ask for an example from their own situation. If they still do not know, record the element as missing, say so, and go on. Never answer for them, and never offer your guess as the next question.
 - **Say where you are.** Before each question, name the step or the arrow you are on ("Step 4, arrow B→D"), so the person and you can both see what is still missing.
 
