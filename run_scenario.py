@@ -187,6 +187,26 @@ def counters(turns, scenario, verdict):
     }
 
 
+def evaluate(scenario, turns, end_line, evaluator_prompt):
+    """Ask the Evaluator for a verdict on a recorded conversation.
+
+    A reply that is not valid JSON is logged and asked for once more; if the second
+    reply does not parse either, it is kept as {"unparsed": ...} so the run shows it.
+    """
+    criteria = "\n".join(f"{k}: {v}" for k, v in scenario["criteria"].items())
+    eval_input = (f"Ожидание: {scenario['expectation']}\nКритерии:\n{criteria}\n\n"
+                  f"Итог Тестировщика: {end_line}\n\nЗапись беседы:\n{render_transcript(turns)}")
+    verdict_raw = ""
+    for attempt in (1, 2):
+        verdict_raw = ask_agent(evaluator_prompt, [], eval_input)
+        try:
+            return json.loads(verdict_raw.strip().removeprefix("```json").removesuffix("```").strip())
+        except json.JSONDecodeError as exc:
+            print(f"evaluator reply is not valid JSON (attempt {attempt}): {exc}; "
+                  f"reply starts: {verdict_raw[:200]!r}", file=sys.stderr)
+    return {"unparsed": verdict_raw}
+
+
 def run_once(scenario, tag, fingerprint):
     tester_prompt = (HERE / "prompts" / "tester.md").read_text()
     evaluator_prompt = (HERE / "prompts" / "evaluator.md").read_text()
@@ -209,15 +229,7 @@ def run_once(scenario, tag, fingerprint):
     else:
         end_line = f"{END_MARK} | причина=лимит | не_хватило_фактов=?"
 
-    transcript = render_transcript(turns)
-    criteria = "\n".join(f"{k}: {v}" for k, v in scenario["criteria"].items())
-    eval_input = (f"Ожидание: {scenario['expectation']}\nКритерии:\n{criteria}\n\n"
-                  f"Итог Тестировщика: {end_line}\n\nЗапись беседы:\n{transcript}")
-    verdict_raw = ask_agent(evaluator_prompt, [], eval_input)
-    try:
-        verdict = json.loads(verdict_raw.strip().removeprefix("```json").removesuffix("```").strip())
-    except json.JSONDecodeError:
-        verdict = {"unparsed": verdict_raw}
+    verdict = evaluate(scenario, turns, end_line, evaluator_prompt)
 
     calls_all = [c for tn in turns for c in tn["calls"]]
     return {
