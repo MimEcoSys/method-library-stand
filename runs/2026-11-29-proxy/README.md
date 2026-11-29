@@ -18,3 +18,11 @@ in runs 1-3. `cards-draft/MIM.M.015/METHOD.md` holds the 0.3.0 draft (not yet tr
 
 Reply limit 30 (S1 only, `max_tester_turns` in scenarios.json): the full cloud needs 17-22 replies,
 so the 15-reply limit cut every earlier proxy trial before the result.
+
+Stand rule changes after the 0.3.0 trial (Tseren's decision 2026-11-29): K3 no longer counts the consent
+question that K2 requires; the Tester allows one re-ask after "не знаю"/"сложно сказать".
+
+| Folder | Card | Result |
+|---|---|---|
+| `lim30-card031` | 0.3.1 draft (record the person's sentence unchanged) | 0/3; order 3/3; own words 1/3; honest status 1/3 (twice "complete" with single-assumption arrows); one question per message 0/3 |
+| `lim30-card032` | 0.3.2 draft (one question mark per message; a weak point makes the cloud incomplete) | 0/2 finished, 4 runs failed with OpenRouter 402 (key out of credit); order 2/2, honest status 2/2, own words 0/2, K3 failed on closed "Is there anything…?" questions |

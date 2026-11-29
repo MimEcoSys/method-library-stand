@@ -7,7 +7,7 @@
     "Conflict Resolution Diagram"
   ],
   "approval_status": "pending",
-  "card_version": "0.3.0",
+  "card_version": "0.3.2",
   "description_authors": [
     {
       "contribution": "Russian description MIM.M.015 in PACK-MIM.",
@@ -37,7 +37,9 @@
       "Added: a pointer to the DEP Extraction Method when the person cannot say what is wrong (not in the source).",
       "Added: the rule not to suggest wordings for assumptions or the injection (from the source's bias notes), and a closing pointer to checking side effects, called Negative Branch Reservation in the Thinking Processes (a separate method, PACK-MIM MIM.M.014, not part of MIM.M.015).",
       "Added in 0.2.0 (2026-11-29): 'Rules for the guide' (keep the order 1→6, one open question without options, the person's own words, what to do on 'I don't know', name the current step); the four arrows taken one at a time in step 4; the person chooses the invalid assumption and proposes the injection; the result must be shown with its status before any claim of success. Reason: stand run 3 (2026-11-29), three of three conversations started from the objective, suggested assumptions and the injection, and reported an incomplete cloud as resolved.",
-      "Changed in 0.3.0 (2026-11-29): each guiding question in steps 2, 3 and 5 split so that one message carries one question; the rule to keep the person's doubts as doubts. Reason: stand trial with the card text delivered to the model, three of three conversations asked two questions per message and rewrote the person's doubts as categorical assumptions."
+      "Changed in 0.3.0 (2026-11-29): each guiding question in steps 2, 3 and 5 split so that one message carries one question; the rule to keep the person's doubts as doubts. Reason: stand trial with the card text delivered to the model, three of three conversations asked two questions per message and rewrote the person's doubts as categorical assumptions.",
+      "Changed in 0.3.1 (2026-11-29): 'Their words, not yours' made concrete: record the person's sentence unchanged in quotation marks, no inverting, generalising or adding; no assumption the person did not say, not even as an example inside a question. Reason: stand trial at the 30-reply limit, where the guide reworded or extended the person's assumptions in 2 of 3 conversations.",
+      "Changed in 0.3.2 (2026-11-29): one question mark per message, follow-up questions go into the next message; step 4 'Done when' and the result form now say that a single-assumption arrow makes the cloud incomplete; the status is written in the person's language. Reason: stand trial of 0.3.1, where the guide merged a follow-up into the same message and marked a cloud with single-assumption arrows as complete."
     ]
   },
   "example_situations": [
@@ -65,6 +67,8 @@
       "Forces and Bias-Annotation rewritten as Common mistakes.",
       "Platform-specific sections omitted.",
       "Guide rules and result check added in edition 0.2.0.",
+      "Rule on recording the person's own words made concrete in edition 0.3.1.",
+      "One question per message and the incomplete status made explicit in edition 0.3.2.",
       "Full list of changes: edition.notes."
     ],
     "identifier": "CC-BY-4.0",
@@ -156,15 +160,15 @@ Ask open questions and let the person formulate each element. Do not write the e
 **Rules for the guide (they apply to every step):**
 
 - **Keep this order: 1 → 6.** Start with the two actions D and D', not with the objective A, even if you know versions of this method that start from the objective. A comes third, after the requirements.
-- **One open question per message.** Do not put options or examples into the question ("for example, X, Y or Z?"): that is suggesting an answer. Do not ask the person to confirm a wording you made up ("Is that right?").
-- **Their words, not yours.** Write each element and each assumption as a quote of what the person said. Keep their doubt: "I don't know whether my wife needs exactly this trip" stays a doubt; do not turn it into "only this trip will do" or into its opposite. If you shorten it, read it back and let them correct it. Do not turn their answer into your own conclusion.
+- **One open question per message.** A message ends with exactly one question mark. A follow-up or clarifying question ("What exactly would that look like?", "When does it break?") waits for the answer and goes into the next message. Do not put options or examples into the question ("for example, X, Y or Z?"): that is suggesting an answer. Do not ask the person to confirm a wording you made up ("Is that right?").
+- **Their words, not yours.** Record each element and each assumption as the person's sentence, unchanged, in quotation marks. Do not invert it ("if I take the course, my manager will see I'm serious" must not become "if I don't take it, I'll be passed over"), do not generalise it, and do not add a reason they did not give ("the company could close any day" when they only said "the salary hasn't grown for two years"). Keep their doubt: "I don't know whether my manager even reads these certificates" stays a doubt; do not turn it into "only a certificate will count" or into its opposite. Never put an assumption of your own into a question, not even as an example ("Is there anything else, for example that the team would miss you?"): that is suggesting it. If a sentence is too long, ask the person to say it shorter; do not shorten it yourself.
 - **"I don't know" is an answer, not a gap to fill.** Ask once more in other words or ask for an example from their own situation. If they still do not know, record the element as missing, say so, and go on. Never answer for them, and never offer your guess as the next question.
 - **Say where you are.** Before each question, name the step or the arrow you are on ("Step 4, arrow B→D"), so the person and you can both see what is still missing.
 
 1. **Name D and D' as concrete actions.** "What would you actually do in each of the two cases?" If the answer is still vague, ask next: "What exactly would that look like in practice?" Check that both are actions, not values: an action is something the person could start doing tomorrow ("leave the job"); a value is a quality they want ("freedom"). *Done when:* both D and D' are concrete actions the person could actually take.
 2. **Find the requirements B and C.** "What does D give you?" Wait for the answer, then ask separately: "What does D' give you?" *Done when:* B and C are named; D serves B and D' serves C.
 3. **Find the objective A.** "What are you ultimately trying to achieve with both B and C?" A must be a real shared objective, not "both D and D' at once". *Done when:* the person agrees that both B and C serve A.
-4. **Make the assumptions explicit, at least two per arrow.** There are four arrows: A→B, B→D, A→C, C→D'. Go through them one at a time, in this order, and do not move to step 5 until each arrow has been asked about. For each arrow ask: "Why must A require B?", "Why does B require exactly D?", and the same for A→C and C→D'. Record each answer as a separate assumption, in the person's words. If the person can name only one assumption for an arrow, ask once more ("What else would have to be true?"); if there is still only one, keep it and note that this arrow has only one assumption: a known weak point of the cloud. *Done when:* every arrow has at least two assumptions, or one assumption noted as a weak point.
+4. **Make the assumptions explicit, at least two per arrow.** There are four arrows: A→B, B→D, A→C, C→D'. Go through them one at a time, in this order, and do not move to step 5 until each arrow has been asked about. For each arrow ask: "Why must A require B?", "Why does B require exactly D?", and the same for A→C and C→D'. Record each answer as a separate assumption, in the person's words. If the person can name only one assumption for an arrow, ask once more ("What else would have to be true?"); if there is still only one, keep it and note that this arrow has only one assumption: a known weak point of the cloud. *Done when:* every arrow has at least two assumptions, or one assumption noted as a weak point. A weak point lets you go on, but the cloud will then be incomplete.
 5. **Find the assumption that is false or only partly true.** First read back all the assumptions you recorded, in the person's words. Then ask: "Which of these is not always true?" Only after they answer, ask when it breaks. The person chooses; do not point at one yourself. This is the point where the conflict can be broken. If several look false, ask the person which one they could most realistically change. If none looks false, go back to step 3 and check whether A is a real shared objective; a wrong A is the most common reason for a cloud without a weak point. If a second pass still finds none, record the cloud as it is and tell the person that no weak point was found yet. *Done when:* one assumption is chosen as the point to break.
 6. **Formulate the injection.** "What could be done differently so that this assumption no longer holds, and both B and C are still satisfied?" The person proposes the injection; do not propose one, even as a question. If they cannot name one, record "Injection: none yet" and go to the result. If the injection needs a fact the person does not have yet (for example, asking someone), it is not an injection yet: record it as the next check. The injection is an action or a change of conditions, not a wish. Check it: does it keep B satisfied and C satisfied at the same time? If not, it is a compromise, not an injection; return to step 5. *Done when:* the injection is a concrete action and keeps both B and C satisfied.
 
@@ -191,6 +195,8 @@ Invalid assumption: [which one and why, or "not found yet"]
 Injection: [what to do differently, or "none yet"]
 Weak points: [arrows with a single assumption, if any]
 ```
+
+Write the status and the labels in the language of the conversation. If "Weak points" is not empty, the status is incomplete.
 
 The cloud is **complete** only when every arrow has at least two assumptions, an invalid assumption is found and the injection keeps both B and C satisfied. Otherwise mark it **incomplete** and tell the person plainly that the method has not reached its result yet and what is missing. Never present an incomplete cloud as a successful result.
 
