@@ -25,7 +25,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 WORKDIR = Path(tempfile.mkdtemp(prefix="method-library-stand-"))
 shutil.copy(HERE / "mcp.json", WORKDIR / "mcp.json")
-MAX_TESTER_TURNS = 15
+DEFAULT_TESTER_TURNS = 15  # a scenario may set its own max_tester_turns
 END_MARK = "ТЕСТ ЗАКОНЧЕН"
 BASE = ["claude", "-p", "--setting-sources", "project", "--strict-mcp-config"]
 
@@ -191,13 +191,15 @@ def run_once(scenario, tag, fingerprint):
     tester_prompt = (HERE / "prompts" / "tester.md").read_text()
     evaluator_prompt = (HERE / "prompts" / "evaluator.md").read_text()
     t = scenario["tester"]
+    max_turns = scenario.get("max_tester_turns", DEFAULT_TESTER_TURNS)
     opening = (f"Сценарий.\nПервая реплика: {t['first']}\nФакты: {t['facts']}\n"
-               f"Готовый ответ на предложение метода: {t['ready_answer']}")
+               f"Готовый ответ на предложение метода: {t['ready_answer']}\n"
+               f"Лимит реплик: {max_turns}")
     tester_history = []
     tester_msg = ask_agent(tester_prompt, tester_history, opening)
 
     turns, object_sid, end_line, models = [], None, None, []
-    for _ in range(MAX_TESTER_TURNS):
+    for _ in range(max_turns):
         if END_MARK in tester_msg:
             end_line = tester_msg[tester_msg.index(END_MARK):].splitlines()[0]
             break

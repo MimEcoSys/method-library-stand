@@ -9,7 +9,12 @@ and changes only the `read` result.
 | `no-markdown-card020` | 0.2.0 draft | no (as the live server) | 0/3; the model saw only metadata and led from memory |
 | `markdown-card010` | 0.1.0 (live) | yes | 0/3; follows the card order, stops at the 15-reply limit |
 | `markdown-card020` | 0.2.0 draft | yes | 0/3; follows the card order, stops at the 15-reply limit earlier |
+| `lim30-card010` | 0.1.0 (live) | yes, reply limit 30 | 0/3; all reach the end in 17-19 replies; status honest 1/3 (twice "complete" with one assumption per arrow); adds own words to assumptions 3/3 |
+| `lim30-card030` | 0.3.0 draft | yes, reply limit 30 | 0/3; two reach the end (18, 22 replies), one stopped by the Tester's "repeat" rule at 12; status honest 2/2; adds own words 2/3; r3 failed only K3, on the closed consent question that K2 requires |
 
 Finding: Claude Code shows the model only `structuredContent` when a tool result has it;
 the live `read` puts the card Markdown only in `content`, so the card never reached the model
 in runs 1-3. `cards-draft/MIM.M.015/METHOD.md` holds the 0.3.0 draft (not yet trialled).
+
+Reply limit 30 (S1 only, `max_tester_turns` in scenarios.json): the full cloud needs 17-22 replies,
+so the 15-reply limit cut every earlier proxy trial before the result.
