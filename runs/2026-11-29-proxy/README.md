@@ -33,3 +33,4 @@ may correct its own words when asked to check a record (rule 8), and K5 scores t
 | Folder | Card | Result |
 |---|---|---|
 | `lim30-card033` | 0.3.3 draft (read-back after each arrow) | 0/6; read-back done in 6/6 and step-4 records were the person's words (Tester answered "всё верно" every time); order 6/6; honest status 5/5 decided (1 hit the 30-reply limit); own words 2/6 - rewording moved to step 5 (invalid assumption), step 6 (injection) and the final cloud; one open question 2/6; 20-30 replies |
+| `lim30-card034` | 0.3.4 draft (read-back also for steps 5, 6 and the result) | 0/6 (one "not checked"); own words 4/6; order 6/6; honest status 5/5 decided; one open question 1/6 - the remaining closed questions come from the card itself (step 3 "the person agrees that both B and C serve A" → "Do you agree…?"; step 5 "ask which one they could most realistically change" → "X or Y?"); 23-29 replies |
