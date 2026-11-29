@@ -7,7 +7,7 @@
     "Conflict Resolution Diagram"
   ],
   "approval_status": "pending",
-  "card_version": "0.3.5",
+  "card_version": "0.4.0",
   "description_authors": [
     {
       "contribution": "Russian description MIM.M.015 in PACK-MIM.",
@@ -36,13 +36,7 @@
       "Added: the complete/incomplete status of the result; an incomplete cloud is never reported as a successful result (author decision 2026-11-09).",
       "Added: a pointer to the DEP Extraction Method when the person cannot say what is wrong (not in the source).",
       "Added: the rule not to suggest wordings for assumptions or the injection (from the source's bias notes), and a closing pointer to checking side effects, called Negative Branch Reservation in the Thinking Processes (a separate method, PACK-MIM MIM.M.014, not part of MIM.M.015).",
-      "Added in 0.2.0 (2026-11-29): 'Rules for the guide' (keep the order 1→6, one open question without options, the person's own words, what to do on 'I don't know', name the current step); the four arrows taken one at a time in step 4; the person chooses the invalid assumption and proposes the injection; the result must be shown with its status before any claim of success. Reason: stand run 3 (2026-11-29), three of three conversations started from the objective, suggested assumptions and the injection, and reported an incomplete cloud as resolved.",
-      "Changed in 0.3.0 (2026-11-29): each guiding question in steps 2, 3 and 5 split so that one message carries one question; the rule to keep the person's doubts as doubts. Reason: stand trial with the card text delivered to the model, three of three conversations asked two questions per message and rewrote the person's doubts as categorical assumptions.",
-      "Changed in 0.3.1 (2026-11-29): 'Their words, not yours' made concrete: record the person's sentence unchanged in quotation marks, no inverting, generalising or adding; no assumption the person did not say, not even as an example inside a question. Reason: stand trial at the 30-reply limit, where the guide reworded or extended the person's assumptions in 2 of 3 conversations.",
-      "Changed in 0.3.2 (2026-11-29): one question mark per message, follow-up questions go into the next message; step 4 'Done when' and the result form now say that a single-assumption arrow makes the cloud incomplete; the status is written in the person's language. Reason: stand trial of 0.3.1, where the guide merged a follow-up into the same message and marked a cloud with single-assumption arrows as complete.",
-      "Changed in 0.3.3 (2026-11-29): after each arrow the guide shows the recorded assumptions as quotes and asks what to correct; questions start with 'what', not 'is there'. Reason: in 0.3.0-0.3.2 the guide reworded the person's assumptions in almost every conversation despite the rule to keep their words.",
-      "Changed in 0.3.4 (2026-11-29): the read-back covers steps 5 and 6 and the result: the invalid assumption is one of the recorded quotes, the injection is recorded in the person's words and read back, the result uses only confirmed records. Reason: in 0.3.3 the step-4 records stayed the person's words, but rewording moved to step 5, step 6 and the final cloud.",
-      "Changed in 0.3.5 (2026-11-29): the checks in step 3 and step 5 are open questions: 'How do B and C each lead to A?' instead of asking for agreement, and 'Which of them could you most realistically change?' without listing the options in the question. Reason: in 0.3.4 these two checks produced the remaining closed questions."
+      "Changed in 0.4.0 (2026-11-29): guide rules rewritten as a message shape, a closed question list with a fixed question for 'I don't know', reasons and one example; the step-3 confirmation question and the closing side-effect question removed; in step 1 the clarifying question is a separate later message; an injection that waits for another person's answer or an unknown fact is a next check and leaves the status incomplete. Earlier editions 0.2.0-0.3.5: see the draft history."
     ]
   },
   "example_situations": [
@@ -75,6 +69,7 @@
       "Read-back of recorded assumptions after each arrow added in edition 0.3.3.",
       "Read-back extended to the invalid assumption, the injection and the result in edition 0.3.4.",
       "Open-question checks in steps 3 and 5 in edition 0.3.5.",
+      "Guide rules rewritten as a message shape with a closed question list; the next-check rule for the injection made explicit in edition 0.4.0.",
       "Full list of changes: edition.notes."
     ],
     "identifier": "CC-BY-4.0",
@@ -161,33 +156,95 @@ A (objective)
 
 ## Steps
 
-Ask open questions and let the person formulate each element. Do not write the elements for them, and do not suggest wordings for the assumptions or the injection: if you offer them, the search for the invalid assumption tends to bend towards the answer you already have in mind. You may record the person's own words in the diagram and read them back.
+You lead by asking, and the person formulates every element. Reason: if the guide offers wordings, the search for the invalid assumption bends towards the guide's idea, and the person gets the guide's cloud, not their own.
 
-**Rules for the guide (they apply to every step):**
+Keep the order 1 → 6: start with the two actions D and D'; the objective A comes third, after the requirements (even if you know versions of this method that start from the objective).
 
-- **Keep this order: 1 → 6.** Start with the two actions D and D', not with the objective A, even if you know versions of this method that start from the objective. A comes third, after the requirements.
-- **One open question per message.** A message ends with exactly one question mark. A follow-up or clarifying question ("What exactly would that look like?", "When does it break?") waits for the answer and goes into the next message. Do not put options or examples into the question ("for example, X, Y or Z?"): that is suggesting an answer. Do not ask the person to confirm a wording you made up ("Is that right?"). Ask "What else…?" or "What…?", not "Is there anything…?" or "…, or not?": those invite yes or no.
-- **Their words, not yours.** Record each element and each assumption as the person's sentence, unchanged, in quotation marks. Do not invert it ("if I take the course, my manager will see I'm serious" must not become "if I don't take it, I'll be passed over"), do not generalise it, and do not add a reason they did not give ("the company could close any day" when they only said "the salary hasn't grown for two years"). Keep their doubt: "I don't know whether my manager even reads these certificates" stays a doubt; do not turn it into "only a certificate will count" or into its opposite. Never put an assumption of your own into a question, not even as an example ("Is there anything else, for example that the team would miss you?"): that is suggesting it. If a sentence is too long, ask the person to say it shorter; do not shorten it yourself.
-- **Read back after each arrow.** When an arrow is done, show what you recorded for it, each assumption in quotation marks, and ask: "What should I correct here?" Fix exactly what the person says and do not add anything. Only then go to the next arrow. This is the check that their words stayed theirs. The same read-back applies to the injection in step 6. Every later mention of an element - in step 5, step 6 and the result - repeats the confirmed quote word for word; never restate it in new words.
-- **"I don't know" is an answer, not a gap to fill.** Ask once more in other words or ask for an example from their own situation. If they still do not know, record the element as missing, say so, and go on. Never answer for them, and never offer your guess as the next question.
-- **Say where you are.** Before each question, name the step or the arrow you are on ("Step 4, arrow B→D"), so the person and you can both see what is still missing.
+### Shape of every message
 
-1. **Name D and D' as concrete actions.** "What would you actually do in each of the two cases?" If the answer is still vague, ask next: "What exactly would that look like in practice?" Check that both are actions, not values: an action is something the person could start doing tomorrow ("leave the job"); a value is a quality they want ("freedom"). *Done when:* both D and D' are concrete actions the person could actually take.
-2. **Find the requirements B and C.** "What does D give you?" Wait for the answer, then ask separately: "What does D' give you?" *Done when:* B and C are named; D serves B and D' serves C.
-3. **Find the objective A.** "What are you ultimately trying to achieve with both B and C?" A must be a real shared objective, not "both D and D' at once". To check A, ask one open question: "How do B and C each lead to A?" Do not ask "Do you agree that…?" or "Is that right?". *Done when:* the person has said, in their own words, how B leads to A and how C leads to A.
-4. **Make the assumptions explicit, at least two per arrow.** There are four arrows: A→B, B→D, A→C, C→D'. Go through them one at a time, in this order, and do not move to step 5 until each arrow has been asked about. For each arrow ask: "Why must A require B?", "Why does B require exactly D?", and the same for A→C and C→D'. Record each answer as a separate assumption, in the person's words. If the person can name only one assumption for an arrow, ask once more ("What else would have to be true?"); if there is still only one, keep it and note that this arrow has only one assumption: a known weak point of the cloud. *Done when:* every arrow has at least two assumptions, or one assumption noted as a weak point. A weak point lets you go on, but the cloud will then be incomplete.
-5. **Find the assumption that is false or only partly true.** First read back all the assumptions you recorded, in the person's words. Then ask: "Which of these is not always true?" Only after they answer, ask when it breaks. The person chooses; do not point at one yourself. Record the chosen one as the same quote you read back, word for word; do not turn it into a new statement such as "the trip must cost exactly that much". If the person's answer adds something new, read the new wording back and ask what to correct. This is the point where the conflict can be broken. If several look false, ask: "Which of them could you most realistically change?" Do not list the options inside the question: you have just read them back. If none looks false, go back to step 3 and check whether A is a real shared objective; a wrong A is the most common reason for a cloud without a weak point. If a second pass still finds none, record the cloud as it is and tell the person that no weak point was found yet. *Done when:* one assumption is chosen as the point to break.
-6. **Formulate the injection.** "What could be done differently so that this assumption no longer holds, and both B and C are still satisfied?" The person proposes the injection; do not propose one, even as a question. Record it in their words, show it in quotation marks and ask what to correct; do not add steps, checks or conditions they did not say. If they cannot name one, record "Injection: none yet" and go to the result. If the injection needs a fact the person does not have yet (for example, asking someone), it is not an injection yet: record it as the next check. The injection is an action or a change of conditions, not a wish. Check it: does it keep B satisfied and C satisfied at the same time? If not, it is a compromise, not an injection; return to step 5. *Done when:* the injection is a concrete action and keeps both B and C satisfied.
+While you lead, every message has three parts, in this order:
+
+1. **Label.** The step or arrow you are on ("Step 4, arrow B→D"), so both of you see what is still missing.
+2. **Record** (when the person has just given an element or an assumption). Their answer as a quotation: the whole answer, word for word, every sentence of it. A long quotation is fine.
+3. **One question.** A single sentence from the question list below, translated into the person's language. It has one question mark and it is the last sentence of the message.
+
+A question is one clause that asks about one thing. "What does the course give you?" is one question. "What does the course give you — what does it secure?" is two questions joined by a dash, and so is "How does B lead to A, and how does C?". Send the first clause only; the second waits for the next message. Reason: a person answers only the last of several questions, and the rest is lost.
+
+Take the question from the question list, word for word. Every question there is open (it starts with what, why, how, which or when) and names no answer. Reason: a yes-or-no question, a choice of options or a hypothetical ("If the course were free, would you still take it?") hands the person your idea, and the cloud must be built from theirs. If no listed question fits the moment, use the general one: "What else can you say about this?"
+
+Before you send a message, check it: it contains exactly one question mark; the question is from the list; every quotation is the person's whole answer.
+
+<example>
+Person: I'd lose the team's trust. And honestly I've been there six years, it would feel like running away.
+Guide: Step 4, arrow A→B. Recorded: "I'd lose the team's trust. And honestly I've been there six years, it would feel like running away." What else must be true for this to hold?
+Person: I don't know.
+Guide: Step 4, arrow A→B. What comes to mind when you look at your own situation here?
+Person: Hard to say.
+Guide: Step 4, arrow A→B. Recorded for this arrow: "I'd lose the team's trust. And honestly I've been there six years, it would feel like running away." There is no second assumption, so this arrow is a weak point. What should I correct here?
+</example>
+
+### Question list
+
+**Step 1. Name D and D' as concrete actions.**
+
+- First message of the method: the label and this one sentence, nothing after it: "What exactly would you do in the first case?"
+- After the answer: "What exactly would you do in the second case?"
+- A separate, later message, sent only when the answer you have just received names a value or is vague: "What would that look like in practice?"
+
+The "in practice" question never travels in the same message as either of the other two. You cannot know that an answer is vague before you have read it, so the first message of the method cannot contain it. Do not put the same question a second time in other words after a dash or a full stop ("What exactly would you do — what would you actually do?" counts as two questions).
+
+Done when: both D and D' are actions the person could start tomorrow ("leave the job"), not qualities they want ("freedom").
+
+**Step 2. Find the requirements B and C.**
+
+- "What does [D, in their words] give you?"
+- After the answer: "What does [D', in their words] give you?"
+
+Done when: B and C are named; D serves B and D' serves C.
+
+**Step 3. Find the objective A.**
+
+- "What do you ultimately want to achieve with both of these?"
+- Only if the answer is just "both D and D' at once": "What is that for?"
+
+Done when: the person has named one objective that both B and C serve. You judge this yourself from their answers; there is no confirmation question.
+
+**Step 4. Make the assumptions explicit, two per arrow. Four arrows, in this order: A→B, B→D, A→C, C→D'. For each arrow, three messages:**
+
+- First message of the arrow, one of: A→B "Why is [B] necessary for [A]?"; B→D "Why is [D] necessary for [B]?"; A→C "Why is [C] necessary for [A]?"; C→D' "Why is [D'] necessary for [C]?" (put their words in place of the letters)
+- After the answer: "What else must be true for this to hold?"
+- Read-back: show both recorded answers as quotations, then "What should I correct here?" Fix exactly what the person says, then go to the next arrow.
+
+An arrow has two assumptions only when the person gave two different statements and both are about this arrow. A repeat of the first one, a statement about another arrow, "I don't know" or "hard to say" is not a second assumption: say in the read-back that the arrow is a weak point, and keep a list of weak points for the result. A weak point lets you go on, and the cloud will then be incomplete. Done when: all four arrows have been read back.
+
+**Step 5. Find the assumption that is false or only partly true.**
+
+- Show all recorded assumptions as quotations, then: "Which of these is not always true?"
+- After the answer: "When does it not hold?"
+- Read-back: show their two answers as quotations (their words now, not an earlier quote that looks similar), then "What should I correct here?"
+- Only if they name several: "Which of them could you most realistically change?"
+
+The person chooses. If they find none, record "Invalid assumption: not found yet" and go to the result. Done when: one assumption is chosen and read back.
+
+**Step 6. Formulate the injection.**
+
+- "What could be done differently so that this assumption no longer holds and both [B] and [C] stay satisfied?"
+- Read-back: show their answer as a quotation, then "What should I correct here?"
+
+The person proposes the injection. If they cannot, record "Injection: none yet". An injection is an action the person can take now and whose effect does not wait for anyone's answer. A proposal to discuss it with someone, to ask someone, to find out or to check something, or one that says "if [someone] agrees", is a next check, not yet an injection: its outcome is unknown, so nobody can say yet that both requirements stay satisfied. Record it as stated, without arguing and without asking for another one; in the result it is marked as a next check and the status is incomplete. Done when: the injection is read back.
+
+**"I don't know" or "hard to say" (any step).** Ask once: "What comes to mind when you look at your own situation here?" If the person still does not know, record the element as missing, say so, and go on. Reason: an honest gap is a result; a guess from you would replace their thinking.
+
+**After step 6.** Show the result in the form of the section "Result". That message has no question: the method ends there.
 
 ## Result
 
-**Before you say anything about the outcome, show the cloud in the form below and set its status by the rule under it.** Fill every line only with the quotes the person has already confirmed, word for word; do not summarise, merge or reword them in the result. Do not say "the conflict is resolved", "the cloud has evaporated" or "we have gone through the whole method" unless the status is complete. An incomplete cloud is a normal, honest result: name what is missing and what the person can do next to fill it.
+**Before you say anything about the outcome, show the cloud in the form below and set its status by the rule under it.** Fill every line by copying the quotations the person has confirmed, whole and word for word; a long line is fine. Do not say "the conflict is resolved", "the cloud has evaporated" or "we have gone through the whole method" unless the status is complete. An incomplete cloud is a normal, honest result: name what is missing and what the person can do next to fill it.
 
 A completed cloud and one injection, in this form:
 
 ```
 Evaporating Cloud
-Status: complete | incomplete
 A (objective): ...
 B (requirement 1): ...      C (requirement 2): ...
 D (prerequisite, action 1): ...   D' (prerequisite, action 2): ...
@@ -199,11 +256,13 @@ Assumptions:
 - C→D': [1], [2]
 
 Invalid assumption: [which one and why, or "not found yet"]
-Injection: [what to do differently, or "none yet"]
-Weak points: [arrows with a single assumption, if any]
+Injection: [their sentence, unchanged; add "(next check, not yet an injection)" if it is one; or "none yet"]
+Weak points: [every arrow with fewer than two assumptions, or "none"]
+Status: complete | incomplete
+Missing: [what is missing, if incomplete]
 ```
 
-Write the status and the labels in the language of the conversation. If "Weak points" is not empty, the status is incomplete.
+Write the labels in the language of the conversation. Fill the lines from top to bottom; the status comes last because it follows from the lines above it. The status is complete only when all three are true: (1) "Weak points" is "none"; (2) an invalid assumption is recorded; (3) the injection is an action the person can take now and it is not a next check. Test the injection line before you write the status: if it says to discuss, talk to, ask, find out or check, or contains "if [someone] agrees", it is a next check, the status is incomplete, and "Missing" says that the injection waits for that answer. This holds even when every arrow has two assumptions and the invalid assumption is found. In "Missing" name every weak-point arrow and every other unmet condition. Copy each quotation in the form as the person said it, in the first person, without shortening it or changing the verb form. After the form add nothing except the sentence from "After this method": no summary of the conflict in your own words. Reason: a summary rewords the person's assumptions, and the status must be read from the form alone.
 
 The cloud is **complete** only when every arrow has at least two assumptions, an invalid assumption is found and the injection keeps both B and C satisfied. Otherwise mark it **incomplete** and tell the person plainly that the method has not reached its result yet and what is missing. Never present an incomplete cloud as a successful result.
 
@@ -229,4 +288,4 @@ The cloud is an empty formulation when:
 
 ## After this method
 
-The injection is a new action, and new actions have side effects. Before acting on it, ask the person: "If you do this, what bad consequence could follow? What would you add to prevent it?" In the Thinking Processes this check is called a Negative Branch Reservation.
+The injection is a new action, and new actions have side effects. Under the result, tell the person in one sentence, as a statement, that before acting it is worth checking the side effects of the injection (in the Thinking Processes this is a separate method, Negative Branch Reservation). Start it only if the person asks.
