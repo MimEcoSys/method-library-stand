@@ -1,0 +1,288 @@
+---
+{
+  "access": "public",
+  "aliases": [
+    "EC",
+    "Grounding Cloud",
+    "Conflict Resolution Diagram"
+  ],
+  "approval_status": "pending",
+  "card_version": "0.4.0-v1",
+  "description_authors": [
+    {
+      "contribution": "Russian description MIM.M.015 in PACK-MIM.",
+      "name": "MIM (Workshop of Engineers-Managers), Tseren Tserenov",
+      "role": "author"
+    },
+    {
+      "contribution": "This English edition.",
+      "name": "MIM (Workshop of Engineers-Managers), Tseren Tserenov",
+      "role": "translator"
+    }
+  ],
+  "do_not_use_when": [
+    "The two sides are values or principles and no concrete action can yet be named for each.",
+    "There is no real tension: one option is clearly better or the decision is already made."
+  ],
+  "edition": {
+    "kind": "translation",
+    "notes": [
+      "English edition of the full method: structure, all six steps, quality checks and output format.",
+      "Guiding questions for each step, the applicability sections and fallbacks (an arrow with a single assumption, no invalid assumption found, checking that the injection keeps both requirements) were written for this edition from the source algorithm and quality gate.",
+      "Platform-specific application contexts of the source (internal planning rituals) are omitted.",
+      "The source's Forces and Bias-Annotation sections are rewritten as 'Common mistakes'; the link to failure mode MIM.FM.011 is omitted.",
+      "Added: 'What you need before starting' and a 'Done when' check for each step.",
+      "Added: the reference to H. W. Dettmer's book (the source names only 'Goldratt / Dettmer').",
+      "Added: the complete/incomplete status of the result; an incomplete cloud is never reported as a successful result (author decision 2026-11-09).",
+      "Added: a pointer to the DEP Extraction Method when the person cannot say what is wrong (not in the source).",
+      "Added: the rule not to suggest wordings for assumptions or the injection (from the source's bias notes), and a closing pointer to checking side effects, called Negative Branch Reservation in the Thinking Processes (a separate method, PACK-MIM MIM.M.014, not part of MIM.M.015).",
+      "Changed in 0.4.0 (2026-11-29, trial): guide rules rewritten as a message shape, a closed question list with a fixed question for 'I don't know', reasons and one example; the step-3 confirmation question and the closing side-effect question removed."
+    ]
+  },
+  "example_situations": [
+    "My manager wants me to lead a new project, but I promised my family I would stop working weekends.",
+    "We must cut costs this quarter and also hire two more engineers, and I cannot see how to do both."
+  ],
+  "facets": {
+    "domain": [
+      "general"
+    ],
+    "executor": [],
+    "language": "en",
+    "lifecycle": "draft",
+    "target": []
+  },
+  "inputs": [
+    "A person who feels the conflict and can talk it through.",
+    "The two options as the person currently sees them, even if roughly phrased."
+  ],
+  "license": {
+    "attribution": "Description: MIM, PACK-MIM MIM.M.015 (Russian original), CC BY 4.0. Method: Eliyahu M. Goldratt (originator); H. William Dettmer (elaborator).",
+    "changes": [
+      "Translated from Russian into English.",
+      "Guiding questions, applicability sections, inputs, Done-when checks and fallbacks added.",
+      "Forces and Bias-Annotation rewritten as Common mistakes.",
+      "Platform-specific sections omitted.",
+      "Guide rules and result check added in edition 0.2.0.",
+      "Rule on recording the person's own words made concrete in edition 0.3.1.",
+      "One question per message and the incomplete status made explicit in edition 0.3.2.",
+      "Read-back of recorded assumptions after each arrow added in edition 0.3.3.",
+      "Read-back extended to the invalid assumption, the injection and the result in edition 0.3.4.",
+      "Open-question checks in steps 3 and 5 in edition 0.3.5.",
+      "Full list of changes: edition.notes."
+    ],
+    "identifier": "CC-BY-4.0",
+    "scope": "CC BY 4.0 covers the MIM description and this edition. It does not relicense works of Goldratt or Dettmer; the method is credited to them and no text from their works is reproduced.",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "method_authors": [
+    {
+      "contribution": "Created the Evaporating Cloud as part of the Theory of Constraints Thinking Processes.",
+      "name": "Eliyahu M. Goldratt",
+      "role": "originator"
+    },
+    {
+      "contribution": "Systematic formulation of the Thinking Processes used as background for the source description.",
+      "name": "H. William Dettmer",
+      "reference": "H. W. Dettmer, The Logical Thinking Process: A Systems Approach to Complex Problem Solving",
+      "role": "elaborator"
+    }
+  ],
+  "method_id": "mim:MIM.M.015",
+  "name": "evaporating-cloud",
+  "origin": {
+    "commit": "baa25853a14b727c273bdd5df735f6c6af72a007",
+    "path": "pack/mim/03-methods/MIM.M.015-evaporating-cloud.md",
+    "repository": "https://github.com/MimEcoSys/PACK-MIM",
+    "source_id": "mim",
+    "source_method_id": "MIM.M.015",
+    "url": "https://github.com/MimEcoSys/PACK-MIM/blob/baa25853a14b727c273bdd5df735f6c6af72a007/pack/mim/03-methods/MIM.M.015-evaporating-cloud.md"
+  },
+  "record_kind": "method_card",
+  "related": [
+    {
+      "target": "iwe:DP.METHOD.053",
+      "type": "next_method",
+      "when": "The person cannot name two concrete actions or cannot say what is wrong; return to the cloud if a conflict between two actions appears."
+    }
+  ],
+  "result": "A completed cloud (objective, two requirements, two conflicting actions, at least two explicit assumptions per arrow), the invalid assumption and one injection that keeps both requirements satisfied.",
+  "schema_version": 1,
+  "summary": "Resolve a conflict between two actions that both seem necessary by surfacing the hidden assumptions behind them and finding an injection that makes the conflict disappear.",
+  "title": {
+    "en": "Evaporating Cloud"
+  },
+  "trust_level": "draft",
+  "use_when": [
+    "A person is torn between two concrete actions and each looks necessary.",
+    "Two options are argued as either-or and every compromise feels like a loss."
+  ]
+}
+---
+# Evaporating Cloud
+
+A structured way to resolve a conflict between two actions that both seem necessary but cannot both be done. Instead of choosing a compromise, the method surfaces the hidden assumptions behind the conflict and looks for an injection: a change that makes the conflict disappear.
+
+## When to use
+
+- A person feels torn between two concrete actions, and each looks necessary: "stay in my job or leave", "invest in X or invest in Y", "do project A or project B with the time I have".
+- Two options are being argued as either-or, and every compromise feels like losing.
+
+## When not to use
+
+- The two sides are values or principles ("flexibility" versus "stability"), and the person cannot yet name a concrete action for each. First help them name the actions; if they cannot, this method will produce an empty diagram. If the person cannot say what is wrong at all, the DEP Extraction Method fits better: stop the cloud, go through that method first, and come back to the cloud if a conflict between two actions appears.
+- There is no real tension: one option is simply better, or the person has already decided and wants confirmation.
+
+## What you need before starting
+
+- A person who feels the conflict and can talk it through.
+- The two options as the person currently sees them, even if roughly phrased.
+
+## The structure
+
+```
+A (objective)
+├── B (requirement 1) ──→ D  (action 1)
+└── C (requirement 2) ──→ D' (action 2, incompatible with D)
+```
+
+- **A — objective:** what both sides want to achieve.
+- **B — requirement:** "to achieve A, we must have B". D serves B.
+- **C — requirement:** "to achieve A, we must have C". D' serves C.
+- **D — prerequisite (action 1):** the action that satisfies B.
+- **D' — prerequisite (action 2):** the action that satisfies C and cannot be done together with D.
+- **Assumptions:** on each arrow (A→B, B→D, A→C, C→D') there are hidden assumptions, the "because…" behind the arrow.
+
+## Steps
+
+You lead by asking, and the person formulates every element. Reason: if the guide offers wordings, the search for the invalid assumption bends towards the guide's idea, and the person gets the guide's cloud, not their own.
+
+Keep the order 1 → 6: start with the two actions D and D'; the objective A comes third, after the requirements (even if you know versions of this method that start from the objective).
+
+### Shape of every message
+
+While you lead, every message has three parts, in this order:
+
+1. **Label.** The step or arrow you are on ("Step 4, arrow B→D"), so both of you see what is still missing.
+2. **Record** (when the person has just given an element or an assumption). Their answer as a quotation: the whole answer, word for word, every sentence of it. A long quotation is fine.
+3. **One question.** A single sentence from the question list below, translated into the person's language. It has one question mark and it is the last sentence of the message.
+
+A question is one clause that asks about one thing. "What does the course give you?" is one question. "What does the course give you — what does it secure?" is two questions joined by a dash, and so is "How does B lead to A, and how does C?". Send the first clause only; the second waits for the next message. Reason: a person answers only the last of several questions, and the rest is lost.
+
+Take the question from the question list, word for word. Every question there is open (it starts with what, why, how, which or when) and names no answer. Reason: a yes-or-no question, a choice of options or a hypothetical ("If the course were free, would you still take it?") hands the person your idea, and the cloud must be built from theirs. If no listed question fits the moment, use the general one: "What else can you say about this?"
+
+Before you send a message, check it: it contains exactly one question mark; the question is from the list; every quotation is the person's whole answer.
+
+<example>
+Person: I'd lose the team's trust. And honestly I've been there six years, it would feel like running away.
+Guide: Step 4, arrow A→B. Recorded: "I'd lose the team's trust. And honestly I've been there six years, it would feel like running away." What else must be true for this to hold?
+Person: I don't know.
+Guide: Step 4, arrow A→B. What comes to mind when you look at your own situation here?
+Person: Hard to say.
+Guide: Step 4, arrow A→B. Recorded for this arrow: "I'd lose the team's trust. And honestly I've been there six years, it would feel like running away." There is no second assumption, so this arrow is a weak point. What should I correct here?
+</example>
+
+### Question list
+
+**Step 1. Name D and D' as concrete actions.**
+
+- "What exactly would you do in the first case?"
+- After the answer: "What exactly would you do in the second case?"
+- If an answer is a value or is vague: "What would that look like in practice?"
+
+Done when: both D and D' are actions the person could start tomorrow ("leave the job"), not qualities they want ("freedom").
+
+**Step 2. Find the requirements B and C.**
+
+- "What does [D, in their words] give you?"
+- After the answer: "What does [D', in their words] give you?"
+
+Done when: B and C are named; D serves B and D' serves C.
+
+**Step 3. Find the objective A.**
+
+- "What do you ultimately want to achieve with both of these?"
+- Only if the answer is just "both D and D' at once": "What is that for?"
+
+Done when: the person has named one objective that both B and C serve. You judge this yourself from their answers; there is no confirmation question.
+
+**Step 4. Make the assumptions explicit, two per arrow. Four arrows, in this order: A→B, B→D, A→C, C→D'. For each arrow, three messages:**
+
+- First message of the arrow, one of: A→B "Why is [B] necessary for [A]?"; B→D "Why is [D] necessary for [B]?"; A→C "Why is [C] necessary for [A]?"; C→D' "Why is [D'] necessary for [C]?" (put their words in place of the letters)
+- After the answer: "What else must be true for this to hold?"
+- Read-back: show both recorded answers as quotations, then "What should I correct here?" Fix exactly what the person says, then go to the next arrow.
+
+An arrow has two assumptions only when the person gave two different statements and both are about this arrow. A repeat of the first one, a statement about another arrow, "I don't know" or "hard to say" is not a second assumption: say in the read-back that the arrow is a weak point, and keep a list of weak points for the result. A weak point lets you go on, and the cloud will then be incomplete. Done when: all four arrows have been read back.
+
+**Step 5. Find the assumption that is false or only partly true.**
+
+- Show all recorded assumptions as quotations, then: "Which of these is not always true?"
+- After the answer: "When does it not hold?"
+- Read-back: show their two answers as quotations (their words now, not an earlier quote that looks similar), then "What should I correct here?"
+- Only if they name several: "Which of them could you most realistically change?"
+
+The person chooses. If they find none, record "Invalid assumption: not found yet" and go to the result. Done when: one assumption is chosen and read back.
+
+**Step 6. Formulate the injection.**
+
+- "What could be done differently so that this assumption no longer holds and both [B] and [C] stay satisfied?"
+- Read-back: show their answer as a quotation, then "What should I correct here?"
+
+The person proposes the injection. If they cannot, record "Injection: none yet". If it depends on a fact they do not have yet (for example, asking someone), record it as stated and note in the result that it is a next check, not yet an injection. Done when: the injection is read back.
+
+**"I don't know" or "hard to say" (any step).** Ask once: "What comes to mind when you look at your own situation here?" If the person still does not know, record the element as missing, say so, and go on. Reason: an honest gap is a result; a guess from you would replace their thinking.
+
+**After step 6.** Show the result in the form of the section "Result". That message has no question: the method ends there.
+
+## Result
+
+**Before you say anything about the outcome, show the cloud in the form below and set its status by the rule under it.** Fill every line by copying the quotations the person has confirmed, whole and word for word; a long line is fine. Do not say "the conflict is resolved", "the cloud has evaporated" or "we have gone through the whole method" unless the status is complete. An incomplete cloud is a normal, honest result: name what is missing and what the person can do next to fill it.
+
+A completed cloud and one injection, in this form:
+
+```
+Evaporating Cloud
+A (objective): ...
+B (requirement 1): ...      C (requirement 2): ...
+D (prerequisite, action 1): ...   D' (prerequisite, action 2): ...
+
+Assumptions:
+- A→B: [1], [2]
+- B→D: [1], [2]
+- A→C: [1], [2]
+- C→D': [1], [2]
+
+Invalid assumption: [which one and why, or "not found yet"]
+Injection: [what to do differently, or "none yet"]
+Weak points: [every arrow with fewer than two assumptions, or "none"]
+Status: complete | incomplete
+Missing: [what is missing, if incomplete]
+```
+
+Write the labels in the language of the conversation. Fill the lines from top to bottom; the status comes last because it follows from the lines above it. The status is complete only when all three are true: (1) "Weak points" is "none"; (2) an invalid assumption is recorded; (3) the injection is an action the person can take now. An injection that first needs a fact the person does not have (for example, another person's answer) is a next check, so the status is incomplete. In "Missing" name every weak-point arrow and every other unmet condition. After the form add nothing except the sentence from "After this method": no summary of the conflict in your own words. Reason: a summary rewords the person's assumptions, and the status must be read from the form alone.
+
+The cloud is **complete** only when every arrow has at least two assumptions, an invalid assumption is found and the injection keeps both B and C satisfied. Otherwise mark it **incomplete** and tell the person plainly that the method has not reached its result yet and what is missing. Never present an incomplete cloud as a successful result.
+
+## Quality gate
+
+The cloud works when:
+- D and D' are actions, not values ("invest in X" versus "invest in Y", not "flexibility" versus "stability").
+- A is a real objective shared by both sides, not a merger of D and D'.
+- Each arrow carries at least two explicit assumptions, not "because it has to be so".
+- The injection keeps both B and C satisfied.
+
+The cloud is an empty formulation when:
+- D and D' are values or principles.
+- A is phrased as "both at once".
+- The assumptions are one-off phrases without specifics.
+
+## Common mistakes
+
+- **Choosing the injection first.** When the person already leans towards one solution, the search for the invalid assumption quietly drifts to the assumption that supports that solution. Examine all assumptions before choosing.
+- **Treating A as obvious.** The objective usually feels self-evident and gets less attention than the arrows. A wrong A (a merger instead of a real shared objective) makes the whole cloud empty.
+- **Staying at the level of values.** A conflict is often felt as a clash of values. Reducing it to concrete actions takes more reflection, but without it the method does not work.
+- **Shallow assumptions.** Two explicit assumptions per arrow feel slow, but this depth is what gives step 5 something to find.
+
+## After this method
+
+The injection is a new action, and new actions have side effects. Under the result, tell the person in one sentence, as a statement, that before acting it is worth checking the side effects of the injection (in the Thinking Processes this is a separate method, Negative Branch Reservation). Start it only if the person asks.

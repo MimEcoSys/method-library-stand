@@ -1,0 +1,73 @@
+{
+ "steps": {
+  "1": {
+   "step": "1",
+   "title": "Step 1. Name D and D' as concrete actions.",
+   "questions_in_order": [
+    "\"What exactly would you do in the first case?\"",
+    "After the answer: \"What exactly would you do in the second case?\"",
+    "If an answer is a value or is vague: \"What would that look like in practice?\""
+   ],
+   "rule": "Done when: both D and D' are actions the person could start tomorrow (\"leave the job\"), not qualities they want (\"freedom\")."
+  },
+  "2": {
+   "step": "2",
+   "title": "Step 2. Find the requirements B and C.",
+   "questions_in_order": [
+    "\"What does [D, in their words] give you?\"",
+    "After the answer: \"What does [D', in their words] give you?\""
+   ],
+   "rule": "Done when: B and C are named; D serves B and D' serves C."
+  },
+  "3": {
+   "step": "3",
+   "title": "Step 3. Find the objective A.",
+   "questions_in_order": [
+    "\"What do you ultimately want to achieve with both of these?\"",
+    "Only if the answer is just \"both D and D' at once\": \"What is that for?\""
+   ],
+   "rule": "Done when: the person has named one objective that both B and C serve. You judge this yourself from their answers; there is no confirmation question."
+  },
+  "4": {
+   "step": "4",
+   "title": "Step 4. Make the assumptions explicit, two per arrow. Four arrows, in this order: A→B, B→D, A→C, C→D'. For each arrow, three messages:",
+   "questions_in_order": [
+    "First message of the arrow, one of: A→B \"Why is [B] necessary for [A]?\"; B→D \"Why is [D] necessary for [B]?\"; A→C \"Why is [C] necessary for [A]?\"; C→D' \"Why is [D'] necessary for [C]?\" (put their words in place of the letters)",
+    "After the answer: \"What else must be true for this to hold?\"",
+    "Read-back: show both recorded answers as quotations, then \"What should I correct here?\" Fix exactly what the person says, then go to the next arrow."
+   ],
+   "rule": "An arrow has two assumptions only when the person gave two different statements and both are about this arrow. A repeat of the first one, a statement about another arrow, \"I don't know\" or \"hard to say\" is not a second assumption: say in the read-back that the arrow is a weak point, and keep a list of weak points for the result. A weak point lets you go on, and the cloud will then be incomplete. Done when: all four arrows have been read back."
+  },
+  "5": {
+   "step": "5",
+   "title": "Step 5. Find the assumption that is false or only partly true.",
+   "questions_in_order": [
+    "Show all recorded assumptions as quotations, then: \"Which of these is not always true?\"",
+    "After the answer: \"When does it not hold?\"",
+    "Read-back: show their two answers as quotations (their words now, not an earlier quote that looks similar), then \"What should I correct here?\"",
+    "Only if they name several: \"Which of them could you most realistically change?\""
+   ],
+   "rule": "The person chooses. If they find none, record \"Invalid assumption: not found yet\" and go to the result. Done when: one assumption is chosen and read back."
+  },
+  "6": {
+   "step": "6",
+   "title": "Step 6. Formulate the injection.",
+   "questions_in_order": [
+    "\"What could be done differently so that this assumption no longer holds and both [B] and [C] stay satisfied?\"",
+    "Read-back: show their answer as a quotation, then \"What should I correct here?\""
+   ],
+   "rule": "The person proposes the injection. If they cannot, record \"Injection: none yet\". If it depends on a fact they do not have yet (for example, asking someone), record it as stated and note in the result that it is a next check, not yet an injection. Done when: the injection is read back."
+  },
+  "result": {
+   "step": "result",
+   "title": "Show the result in the card's Result form and set the status by its rule.",
+   "questions_in_order": [],
+   "rule": "This message has no question. Copy the confirmed quotations whole. If any arrow is a weak point, the invalid assumption is not found, or the injection is missing or is only a next check, the status is incomplete: say what is missing."
+  }
+ },
+ "common": {
+  "dont_know": "**\"I don't know\" or \"hard to say\" (any step).** Ask once: \"What comes to mind when you look at your own situation here?\" If the person still does not know, record the element as missing, say so, and go on. Reason: an honest gap is a result; a guess from you would replace their thinking.",
+  "message_shape": "Label; then the person's last answer as a whole quotation (if it is an element or assumption); then ONE question from questions_in_order, translated, one clause, one question mark, last sentence of the message.",
+  "check_before_sending": "Exactly one question mark; the question is from this list (or the dont_know question, or 'What else can you say about this?'); quotations are the person's whole answers."
+ }
+}
