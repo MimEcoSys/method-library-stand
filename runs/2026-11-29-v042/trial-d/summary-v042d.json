@@ -1,0 +1,29 @@
+{
+  "tag": "v042d",
+  "server": {
+    "server_info": {
+      "name": "aisystant-method-library",
+      "version": "1.1.0"
+    },
+    "instructions_len": 1265,
+    "instructions_sha256": "b5ade32d313ef2f2",
+    "tool_descriptions_sha256": "9dc3864a095da976"
+  },
+  "scenarios": {
+    "S1-cloud-needed": {
+      "runs": 3,
+      "failed_runs": 0,
+      "passed": 2,
+      "pass_share": 0.67,
+      "called_when_needed": {
+        "sum": 3,
+        "of": 3
+      },
+      "guided_by_method": {
+        "sum": 2,
+        "of": 3
+      },
+      "wrong_calls": null
+    }
+  }
+}
