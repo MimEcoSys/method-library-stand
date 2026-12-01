@@ -9,6 +9,17 @@ as a failure and left out of the share.
 Every claude process runs in a fresh empty temporary directory outside this
 repository, so no project CLAUDE.md or settings reach the Tester, the tested
 object or the Evaluator.
+
+Environment:
+  OPENROUTER_API_KEY   required; pays for the Tester and the Evaluator (set by run_stand.sh)
+  STAND_OBJECT_AUTH    how the tested Claude Code authenticates: "subscription" (default, the
+                       local Claude login; no ANTHROPIC_* variable reaches the process) or
+                       "openrouter" (OpenRouter's Anthropic-compatible endpoint)
+  STAND_OBJECT_MODEL   model of the tested object; default "sonnet" (subscription) or
+                       "anthropic/claude-sonnet-4.6" (openrouter)
+  STAND_JUDGE_MODEL    model of the Tester and the Evaluator
+  STAND_MCP_URL        MCP endpoint the tested object connects to instead of the one in
+                       mcp.json (e.g. a local tools/card_proxy.py)
 """
 import argparse
 import hashlib
@@ -24,7 +35,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 WORKDIR = Path(tempfile.mkdtemp(prefix="method-library-stand-"))
-shutil.copy(HERE / "mcp.json", WORKDIR / "mcp.json")
 DEFAULT_TESTER_TURNS = 15  # a scenario may set its own max_tester_turns
 END_MARK = "ТЕСТ ЗАКОНЧЕН"
 BASE = ["claude", "-p", "--setting-sources", "project", "--strict-mcp-config"]
@@ -34,16 +44,43 @@ OPENROUTER_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 if not OPENROUTER_KEY:
     sys.exit("OPENROUTER_API_KEY is not set (see README, 'Key')")
 JUDGE_MODEL = os.environ.get("STAND_JUDGE_MODEL", "openai/gpt-6.2-sol")      # Tester and Evaluator
-OBJECT_MODEL = os.environ.get("STAND_OBJECT_MODEL", "anthropic/claude-sonnet-4.6")  # tested Claude Code
-OBJECT_ENV = {
-    **os.environ,
-    "ANTHROPIC_BASE_URL": "https://openrouter.ai/api",
-    "ANTHROPIC_AUTH_TOKEN": OPENROUTER_KEY,
-    "ANTHROPIC_API_KEY": "",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": OBJECT_MODEL,
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL": OBJECT_MODEL,
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": OBJECT_MODEL,
-}
+OBJECT_AUTH = os.environ.get("STAND_OBJECT_AUTH", "subscription")
+if OBJECT_AUTH not in ("subscription", "openrouter"):
+    sys.exit(f"STAND_OBJECT_AUTH must be 'subscription' or 'openrouter', got {OBJECT_AUTH!r}")
+OBJECT_MODEL = os.environ.get(
+    "STAND_OBJECT_MODEL", "sonnet" if OBJECT_AUTH == "subscription" else "anthropic/claude-sonnet-4.6")
+MCP_URL = os.environ.get("STAND_MCP_URL") or json.loads((HERE / "mcp.json").read_text())["mcpServers"]["lib"]["url"]
+
+
+def build_object_env():
+    """Environment of the tested claude process.
+
+    Inherited ANTHROPIC_*, OPENROUTER_* and provider-switch variables are always dropped, so the
+    auth mode is decided only here: nothing is added in subscription mode (the local Claude login
+    is used); OpenRouter endpoint, token and model aliases are added in openrouter mode.
+    """
+    env = {k: v for k, v in os.environ.items()
+           if not k.startswith(("ANTHROPIC_", "OPENROUTER_", "CLAUDE_CODE_USE_"))}
+    if OBJECT_AUTH == "openrouter":
+        env.update({
+            "ANTHROPIC_BASE_URL": "https://openrouter.ai/api",
+            "ANTHROPIC_AUTH_TOKEN": OPENROUTER_KEY,
+            "ANTHROPIC_API_KEY": "",
+            "ANTHROPIC_DEFAULT_SONNET_MODEL": OBJECT_MODEL,
+            "ANTHROPIC_DEFAULT_HAIKU_MODEL": OBJECT_MODEL,
+            "ANTHROPIC_DEFAULT_OPUS_MODEL": OBJECT_MODEL,
+        })
+    return env
+
+
+def claude_code_version():
+    return subprocess.run(["claude", "--version"], capture_output=True, text=True, check=True).stdout.strip()
+
+
+OBJECT_ENV = build_object_env()
+CLAUDE_CODE_VERSION = claude_code_version()
+# The tested object's MCP config: the endpoint of mcp.json, possibly replaced by STAND_MCP_URL.
+(WORKDIR / "mcp.json").write_text(json.dumps({"mcpServers": {"lib": {"type": "http", "url": MCP_URL}}}))
 
 
 def run_claude(args, prompt, timeout=600):
@@ -90,7 +127,7 @@ def _result_ids(content):
 
 def ask_object(message, session_id):
     """Tested object: Claude Code with the library MCP. Returns (text, calls, sid, models)."""
-    args = ["--model", "sonnet", "--mcp-config", "mcp.json", "--tools", "",
+    args = ["--model", "sonnet" if OBJECT_AUTH == "openrouter" else OBJECT_MODEL, "--mcp-config", "mcp.json", "--tools", "",
             "--allowedTools", "mcp__lib__search mcp__lib__read",
             "--output-format", "stream-json", "--verbose"]
     if session_id:
@@ -141,7 +178,7 @@ def sha(text):
 
 def server_fingerprint():
     """What the server announces on connect: version, instruction text hash, tool descriptions hash."""
-    url = json.loads((HERE / "mcp.json").read_text())["mcpServers"]["lib"]["url"]
+    url = MCP_URL
 
     def rpc(method, params, rid):
         body = json.dumps({"jsonrpc": "2.0", "id": rid, "method": method, "params": params}).encode()
@@ -241,7 +278,8 @@ def run_once(scenario, tag, fingerprint):
             "card_sha256": {c["input"].get("method_id"): c["card_sha256"] for c in calls_all if "card_sha256" in c},
             "tester_prompt_sha256": sha(tester_prompt), "evaluator_prompt_sha256": sha(evaluator_prompt),
             "scenario_sha256": sha(json.dumps(scenario, ensure_ascii=False, sort_keys=True)),
-            "judge_model": JUDGE_MODEL, "object_model_requested": OBJECT_MODEL, "object_models": models,
+            "judge_model": JUDGE_MODEL, "object_auth": OBJECT_AUTH, "object_model_requested": OBJECT_MODEL,
+            "object_models": models, "claude_code_version": CLAUDE_CODE_VERSION, "mcp_url": MCP_URL,
         },
         "tester_end": end_line, "turns": turns, "verdict": verdict,
         "counters": counters(turns, scenario, verdict),

@@ -14,11 +14,13 @@ Concept, test method and run log (in Russian): `aisystant/DS-ecosystem-developme
 
 ## Run
 
-Requires the `claude` CLI on the machine that runs the stand and one OpenRouter key.
+Requires the `claude` CLI on the machine that runs the stand (logged in to a Claude subscription for the default mode) and one OpenRouter key.
 
 ```sh
 ./run_stand.sh <scenario_id|all> [--repeats N] [--tag TAG]
 ```
+
+Environment switches (details in the docstring of `run_scenario.py`): `STAND_OBJECT_AUTH=subscription|openrouter` (default `subscription`), `STAND_OBJECT_MODEL`, `STAND_JUDGE_MODEL`, `STAND_MCP_URL` (point the tested object at a local `tools/card_proxy.py` to try a draft card before it is published).
 
 `all` runs every scenario in `scenarios.json`; `--repeats` repeats each one. A run that fails (timeout, API error) is retried once, then reported as a failure and left out of the share.
 
@@ -29,7 +31,14 @@ Requires the `claude` CLI on the machine that runs the stand and one OpenRouter 
 
 ## Key
 
-One OpenRouter key pays for all three parties: the Tester and the Evaluator call the chat API (default model `openai/gpt-6.2-sol`, billed through the account-level OpenAI key while OpenAI credits last), the tested Claude Code talks to OpenRouter's Anthropic-compatible endpoint (default `anthropic/claude-sonnet-4.6`). The key lives in `~/.config/iwe/openrouter-stand-key` (override with `STAND_KEY_FILE`) and is read by `run_stand.sh` only; never commit it. Models can be changed with `STAND_JUDGE_MODEL` and `STAND_OBJECT_MODEL`. The key has a weekly spend limit set in OpenRouter.
+The OpenRouter key pays for the Tester and the Evaluator, which call the chat API (default model `openai/gpt-6.2-sol`, billed through the account-level OpenAI key while OpenAI credits last). The key lives in `~/.config/iwe/openrouter-stand-key` (override with `STAND_KEY_FILE`) and is read by `run_stand.sh` only; never commit it. The key has a weekly spend limit set in OpenRouter.
+
+The tested Claude Code authenticates in one of two ways, chosen by `STAND_OBJECT_AUTH`:
+
+- `subscription` (default): the `claude` process uses the local Claude login (a Claude subscription, counted against its usage limits). The runner removes every inherited `ANTHROPIC_*`, `OPENROUTER_*` and `CLAUDE_CODE_USE_*` variable from that process and passes no endpoint, token or model override; the model is the alias `sonnet` (change with `STAND_OBJECT_MODEL`), so the actual model is whatever the installed Claude Code resolves it to.
+- `openrouter`: the process talks to OpenRouter's Anthropic-compatible endpoint with the same key (default model `anthropic/claude-sonnet-4.6`).
+
+Each run records `object_auth`, `claude_code_version`, the requested and the actual (`object_models`) model and the MCP endpoint in its `versions` block. On a usage limit of the subscription the runs fail and are reported as failures; stop and resume later.
 
 Scenarios are in `scenarios.json`, prompts in `prompts/`. Each run writes `runs/<YYYY-MM-DD>/<scenario_id>-<run_tag>.json`. Every `claude` process starts in a fresh empty temporary directory, so no project instructions reach the three parties. `runs/2026-11-22-trial/` holds the first trial run (one run per scenario).
 
