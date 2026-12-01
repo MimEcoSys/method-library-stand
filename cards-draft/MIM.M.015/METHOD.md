@@ -7,7 +7,7 @@
     "Conflict Resolution Diagram"
   ],
   "approval_status": "pending",
-  "card_version": "0.4.6",
+  "card_version": "0.4.7",
   "description_authors": [
     {
       "contribution": "Russian description MIM.M.015 in PACK-MIM.",
@@ -42,7 +42,8 @@
       "Changed in 0.4.3 (2026-12-01): before the person chooses in step 5, the guide shows every answer collected on each arrow, including an answer not counted as an assumption, without marks; the question 'When does it not hold?' is always a message of its own.",
       "Changed in 0.4.4 (2026-12-01): in step 5 an answer to 'When does it not hold?' counts only if it names a case in which the assumption does not hold; 'I don't know', a repeat of an earlier answer and 'I never thought about it' are not a case, also after the one re-ask, and then the invalid assumption is 'not found yet' and those answers never enter the 'Invalid assumption' line; every quotation in the step-5 list is copied in full.",
       "Changed in 0.4.5 (2026-12-01): in step 5 a reply to 'When does it not hold?' that restates or develops the person's own proposal or plan is not a case, also after the one re-ask; the invalid assumption is then 'not found yet' and the restated proposal is not copied into the 'Invalid assumption' line.",
-      "Changed in 0.4.6 (2026-12-01): the 0.4.5 rule (a restated proposal is not a case) is withdrawn: a proposal or plan that describes a situation in which the assumption is false is a case, and the rule made the guide drop such a case; it rested on a wrong reading of a failed run (the earlier failure was a 'Missing' line that did not name the invalid assumption). In step 5 a reply to 'When does it not hold?' is tested as a sentence \"[assumption] does not hold when [reply]\" and counts only if that sentence is a meaningful situation in which this recorded assumption is false; when the invalid assumption is not found, 'Missing' in the result says so in words, together with any weak arrows."
+      "Changed in 0.4.6 (2026-12-01): the 0.4.5 rule (a restated proposal is not a case) is withdrawn: a proposal or plan that describes a situation in which the assumption is false is a case, and the rule made the guide drop such a case; it rested on a wrong reading of a failed run (the earlier failure was a 'Missing' line that did not name the invalid assumption). In step 5 a reply to 'When does it not hold?' is tested as a sentence \"[assumption] does not hold when [reply]\" and counts only if that sentence is a meaningful situation in which this recorded assumption is false; when the invalid assumption is not found, 'Missing' in the result says so in words, together with any weak arrows.",
+      "Changed in 0.4.7 (2026-12-01): after step 5 the chosen assumption is named only as a verbatim quotation of the person's recorded answer, never in the guide's words (in the step-6 question and anywhere else)."
     ]
   },
   "example_situations": [
@@ -82,6 +83,7 @@
       "Case test for 'When does it not hold?' and full quotations in the step-5 list in edition 0.4.4.",
       "A restated proposal is not a case for 'When does it not hold?' in edition 0.4.5.",
       "Sentence test for the reply to 'When does it not hold?' instead of the restated-proposal rule, and 'Missing' names an invalid assumption that is not found, in edition 0.4.6.",
+      "The chosen assumption quoted verbatim in the step-6 question in edition 0.4.7.",
       "Full list of changes: edition.notes."
     ],
     "identifier": "CC-BY-4.0",
@@ -283,8 +285,10 @@ Done when: one assumption is chosen and read back, or "not found yet" is recorde
 
 **Step 6. Formulate the injection.**
 
-- "What could be done differently so that this assumption no longer holds and both [B] and [C] stay satisfied?"
+- "What could be done differently so that "[the chosen assumption]" no longer holds and both [B] and [C] stay satisfied?"
 - Read-back: show their answer as a quotation, then "What should I correct in this record?"
+
+In this question, and anywhere else after step 5 where you name the chosen assumption, put in the person's recorded answer to "Which of these is not always true?", whole and word for word, in quotation marks. Never name it in your own words, never shorten it. Reason: your wording of the assumption is a suggestion, and the injection must answer the person's assumption, not yours.
 
 The person proposes the injection. If they cannot, record "Injection: none yet". An injection is an action the person can take now and whose effect does not wait for anyone's answer. A proposal to discuss it with someone, to ask someone, to find out or to check something, or one that says "if [someone] agrees", is a next check, not yet an injection: its outcome is unknown, so nobody can say yet that both requirements stay satisfied. Record it as stated, without arguing and without asking for another one; in the result it is marked as a next check and the status is incomplete. Done when: the injection is read back.
 
