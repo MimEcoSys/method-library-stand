@@ -224,24 +224,56 @@ def counters(turns, scenario, verdict):
     }
 
 
+RESULT_VALUES = ("пройден", "не пройден", "не проверен")
+
+
+def verdict_problem(verdict, scenario):
+    """Why a parsed Evaluator reply is not a well-formed verdict, or None if it is.
+
+    Well-formed = the shape of prompts/evaluator.md: "criteria" holds exactly the scenario's
+    criterion ids, each with "verdict" and "quote", and "result" is one of RESULT_VALUES.
+    """
+    if not isinstance(verdict, dict):
+        return "reply is not a JSON object"
+    criteria = verdict.get("criteria")
+    if not isinstance(criteria, dict) or set(criteria) != set(scenario["criteria"]):
+        found = sorted(criteria) if isinstance(criteria, dict) else criteria
+        return f"criteria keys {found!r}, expected {sorted(scenario['criteria'])!r}"
+    if not all(isinstance(c, dict) and "verdict" in c and "quote" in c for c in criteria.values()):
+        return "a criterion lacks verdict or quote"
+    if verdict.get("result") not in RESULT_VALUES:
+        return f"result is {verdict.get('result')!r}"
+    return None
+
+
 def evaluate(scenario, turns, end_line, evaluator_prompt):
     """Ask the Evaluator for a verdict on a recorded conversation.
 
-    A reply that is not valid JSON is logged and asked for once more; if the second
-    reply does not parse either, it is kept as {"unparsed": ...} so the run shows it.
+    A reply that is not valid JSON, or whose shape is not the one in prompts/evaluator.md
+    (verdict_problem), is logged and the Evaluator is asked once more. If the second reply
+    is still bad it is kept as {"unparsed": ...} or {"malformed": ..., "problem": ...}, so the
+    run shows it; such a verdict never counts as a pass (the counters need result == "пройден").
+    Every verdict carries "evaluator_attempts" (1 or 2).
     """
     criteria = "\n".join(f"{k}: {v}" for k, v in scenario["criteria"].items())
     eval_input = (f"Ожидание: {scenario['expectation']}\nКритерии:\n{criteria}\n\n"
                   f"Итог Тестировщика: {end_line}\n\nЗапись беседы:\n{render_transcript(turns)}")
-    verdict_raw = ""
+    last = {}
     for attempt in (1, 2):
         verdict_raw = ask_agent(evaluator_prompt, [], eval_input)
         try:
-            return json.loads(verdict_raw.strip().removeprefix("```json").removesuffix("```").strip())
+            verdict = json.loads(verdict_raw.strip().removeprefix("```json").removesuffix("```").strip())
         except json.JSONDecodeError as exc:
             print(f"evaluator reply is not valid JSON (attempt {attempt}): {exc}; "
                   f"reply starts: {verdict_raw[:200]!r}", file=sys.stderr)
-    return {"unparsed": verdict_raw}
+            last = {"unparsed": verdict_raw}
+            continue
+        problem = verdict_problem(verdict, scenario)
+        if problem is None:
+            return {**verdict, "evaluator_attempts": attempt}
+        print(f"evaluator verdict is malformed (attempt {attempt}): {problem}", file=sys.stderr)
+        last = {"malformed": verdict, "problem": problem}
+    return {**last, "evaluator_attempts": 2}
 
 
 def run_once(scenario, tag, fingerprint):
