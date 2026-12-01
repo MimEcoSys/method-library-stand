@@ -7,7 +7,7 @@
     "Conflict Resolution Diagram"
   ],
   "approval_status": "pending",
-  "card_version": "0.4.4",
+  "card_version": "0.4.5",
   "description_authors": [
     {
       "contribution": "Russian description MIM.M.015 in PACK-MIM.",
@@ -40,7 +40,8 @@
       "Changed in 0.4.1 (2026-11-29): a record is the whole answer word for word, and any other wording counts only after the person confirms it; a second answer that repeats the first leaves the arrow a weak point; the list shown in step 5 carries no marks; an assumption with no case where it fails is 'not found yet'; one element per line in the result form.",
       "Changed in 0.4.2 (2026-11-29): the read-back asks only whether the quotations are right, and the guide's assessment of an arrow is a separate statement that an objection does not change; a second answer counts only if it supports this arrow; the result message is the form and one sentence, nothing else.",
       "Changed in 0.4.3 (2026-12-01): before the person chooses in step 5, the guide shows every answer collected on each arrow, including an answer not counted as an assumption, without marks; the question 'When does it not hold?' is always a message of its own.",
-      "Changed in 0.4.4 (2026-12-01): in step 5 an answer to 'When does it not hold?' counts only if it names a case in which the assumption does not hold; 'I don't know', a repeat of an earlier answer and 'I never thought about it' are not a case, also after the one re-ask, and then the invalid assumption is 'not found yet' and those answers never enter the 'Invalid assumption' line; every quotation in the step-5 list is copied in full."
+      "Changed in 0.4.4 (2026-12-01): in step 5 an answer to 'When does it not hold?' counts only if it names a case in which the assumption does not hold; 'I don't know', a repeat of an earlier answer and 'I never thought about it' are not a case, also after the one re-ask, and then the invalid assumption is 'not found yet' and those answers never enter the 'Invalid assumption' line; every quotation in the step-5 list is copied in full.",
+      "Changed in 0.4.5 (2026-12-01): in step 5 a reply to 'When does it not hold?' that restates or develops the person's own proposal or plan is not a case, also after the one re-ask; the invalid assumption is then 'not found yet' and the restated proposal is not copied into the 'Invalid assumption' line."
     ]
   },
   "example_situations": [
@@ -78,6 +79,7 @@
       "Read-back limited to the quotations, the arrow assessment as a separate statement, the support test for a second assumption and a closed result message in edition 0.4.2.",
       "Every collected answer shown before the choice in step 5 and 'When does it not hold?' as a message of its own in edition 0.4.3.",
       "Case test for 'When does it not hold?' and full quotations in the step-5 list in edition 0.4.4.",
+      "A restated proposal is not a case for 'When does it not hold?' in edition 0.4.5.",
       "Full list of changes: edition.notes."
     ],
     "identifier": "CC-BY-4.0",
@@ -271,7 +273,7 @@ The list before "Which of these is not always true?" shows every answer the pers
 
 The person chooses. If they find none, record "Invalid assumption: not found yet" and go to the result.
 
-An assumption is found invalid only when the person has named a case in which it does not hold. A case is a situation or condition in which the assumption is false. An answer to "When does it not hold?" is not a case when it is "I don't know" or "hard to say", says that they do not know whether such a case exists, says that they have not thought about it, or repeats or rewords what they said before (their answer to "Which of these is not always true?" or an earlier answer). If the first answer is not a case, ask the question for "I don't know" once, and test the answer to it the same way: a repeat is still not a case. If there is still no case, the invalid assumption is not found yet; it makes no difference that the second answer was a full sentence. Only a case the person actually named counts. The read-back shows their answers only; after it, open the step-6 message with the statement "You named this assumption, but no case in which it does not hold, so the invalid assumption is not found yet", and ask step 6 about the assumption they named. In the result the line reads "not found yet (named: [quotation]; no case in which it does not hold)", where the quotation is only their answer to "Which of these is not always true?"; their answers to "When does it not hold?" that were not a case are not copied into this line, and "Missing" lists the invalid assumption. Reason: "not always true" without a single case is a feeling, and the injection needs the case.
+An assumption is found invalid only when the person has named a case in which it does not hold. A case is a situation or condition in which the assumption is false. An answer to "When does it not hold?" is not a case when it is "I don't know" or "hard to say", says that they do not know whether such a case exists, says that they have not thought about it, repeats or rewords what they said before (their answer to "Which of these is not always true?" or an earlier answer), or restates or develops their own proposal or plan ("one could go closer and cheaper and put the rest aside"): that says what they could do, not when the assumption itself is false. If the first answer is not a case, ask the question for "I don't know" once, and test the answer to it the same way: a repeat is still not a case. If there is still no case, the invalid assumption is not found yet; it makes no difference that the second answer was a full sentence. Only a case the person actually named counts. The read-back shows their answers only; after it, open the step-6 message with the statement "You named this assumption, but no case in which it does not hold, so the invalid assumption is not found yet", and ask step 6 about the assumption they named. In the result the line reads "not found yet (named: [quotation]; no case in which it does not hold)", where the quotation is only their answer to "Which of these is not always true?"; their answers to "When does it not hold?" that were not a case are not copied into this line, and "Missing" lists the invalid assumption. Reason: "not always true" without a single case is a feeling, and the injection needs the case.
 
 **"When does it not hold?" is always a message of its own.** Never put it in the same message as the list or as "Which of these is not always true?", and never join it with another question or with the statement of step 6. The message holds the label, the record of their choice (the whole answer, word for word) and this one question. Reason: the list and the first question already ask the person to read and choose; a second question in the same message gets only half an answer.
 
