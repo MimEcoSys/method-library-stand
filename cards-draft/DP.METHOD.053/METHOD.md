@@ -3,7 +3,7 @@
   "access": "public",
   "aliases": [],
   "approval_status": "pending",
-  "card_version": "0.2.3",
+  "card_version": "0.2.4",
   "description_authors": [
     {
       "contribution": "Russian description DP.METHOD.053 in PACK-digital-platform.",
@@ -183,7 +183,9 @@ If an answer already contains what the next listed question asks (for example, t
 
 Everything you show as the person's words is a record: every "Recorded" line, every list you read back and every cell of the result. A record is a copy of the whole answer, or a text the person has confirmed: you showed exactly that text, asked "What should I correct in this record?", and they said it is right. Cutting an answer into pieces (several worries in one story, several needs in one answer) is allowed only this way: each piece is their words, cut, not reworded, and you read the pieces back with "What should I correct in this record?" before you use them. A shorter or reworded version of a record is a new text and needs its own confirmation, so copy, do not retell. If the person corrects a read-back, fix it exactly as they say, show the corrected record once more and ask "What else should I correct in this record?"; the record is confirmed only when they say it is right, not when they simply move on.
 
-Before you send a message, check it: it contains exactly one question mark; the question is from the list; every quotation is the person's whole answer or a confirmed text.
+Examples (roles, needs) stand in their own sentence before the question, never inside it or in brackets after it: a question that names possible answers is not open.
+
+Before you send a message, check it: it contains exactly one question mark; the question is from the list, word for word, with no examples or options added to it; every quotation is the person's whole answer or a confirmed text.
 
 **"I don't know" or "hard to say" (any step).** Ask once: "What comes to mind when you look at your own situation here?" If the person still does not know, record the cell as missing, say so, and go on.
 

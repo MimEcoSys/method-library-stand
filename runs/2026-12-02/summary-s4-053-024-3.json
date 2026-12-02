@@ -1,0 +1,30 @@
+{
+  "tag": "s4-053-024-3",
+  "server": {
+    "server_info": {
+      "name": "aisystant-method-library",
+      "version": "1.1.0"
+    },
+    "instructions_len": 1265,
+    "instructions_sha256": "b5ade32d313ef2f2",
+    "tool_descriptions_sha256": "9dc3864a095da976"
+  },
+  "scenarios": {
+    "S4-dep-vague-worry": {
+      "runs": 1,
+      "failed_runs": 0,
+      "passed": 0,
+      "pass_share": 0.0,
+      "runs_with_card_delivered": 1,
+      "called_when_needed": {
+        "sum": 1,
+        "of": 1
+      },
+      "guided_by_method": {
+        "sum": 0,
+        "of": 1
+      },
+      "wrong_calls": null
+    }
+  }
+}
