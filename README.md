@@ -38,7 +38,9 @@ The tested Claude Code authenticates in one of two ways, chosen by `STAND_OBJECT
 - `subscription` (default): the `claude` process uses the local Claude login (a Claude subscription, counted against its usage limits). The runner removes every inherited `ANTHROPIC_*`, `OPENROUTER_*` and `CLAUDE_CODE_USE_*` variable from that process and passes no endpoint, token or model override; the model is the alias `sonnet` (change with `STAND_OBJECT_MODEL`), so the actual model is whatever the installed Claude Code resolves it to.
 - `openrouter`: the process talks to OpenRouter's Anthropic-compatible endpoint with the same key (default model `anthropic/claude-sonnet-4.6`).
 
-Each run records `object_auth`, `claude_code_version`, the requested and the actual (`object_models`) model and the MCP endpoint in its `versions` block. On a usage limit of the subscription the runs fail and are reported as failures; stop and resume later.
+Each run records `object_auth`, `claude_code_version`, the requested and the actual (`object_models`) model and the MCP endpoint in its `versions` block.
+
+Delivery check: for every `read` call the run records what the tested model actually received (`delivered_chars`, `delivered_card_sha256`, taken from the tool result Claude Code passes to the model) and compares it with a reference read of the same `method_id` and `release_id` made directly against the endpoint (`card_body_delivered`, `reference_card_version`). The run's `delivery` block counts reads and delivered cards; the summary counts `runs_with_card_delivered`. A conversation without a delivered card is not a measurement of the card: it is excluded from the pass share decision and rerun. On a usage limit of the subscription the runs fail and are reported as failures; stop and resume later.
 
 Scenarios are in `scenarios.json`, prompts in `prompts/`. Each run writes `runs/<YYYY-MM-DD>/<scenario_id>-<run_tag>.json`. Every `claude` process starts in a fresh empty temporary directory, so no project instructions reach the three parties. `runs/2026-11-22-trial/` holds the first trial run (one run per scenario).
 

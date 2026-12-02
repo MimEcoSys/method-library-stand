@@ -25,6 +25,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -125,6 +126,25 @@ def _result_ids(content):
     return ids
 
 
+def _delivered_card(content):
+    """What the tested model actually received from a read call: length and hash of the card text.
+
+    Claude Code passes the tool result to the model as these text blocks. The card text is either
+    the whole text (server puts the markdown in `content`) or the `markdown` field of a JSON text.
+    """
+    text = content if isinstance(content, str) else "".join(
+        b.get("text", "") for b in content if isinstance(b, dict))
+    card = text
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        data = None
+    if isinstance(data, dict):
+        card = data.get("markdown") or ""
+    return {"delivered_chars": len(text),
+            "delivered_card_sha256": hashlib.sha256(card.encode("utf-8")).hexdigest() if card else None}
+
+
 def ask_object(message, session_id):
     """Tested object: Claude Code with the library MCP. Returns (text, calls, sid, models)."""
     args = ["--model", "sonnet" if OBJECT_AUTH == "openrouter" else OBJECT_MODEL, "--mcp-config", "mcp.json", "--tools", "",
@@ -154,6 +174,8 @@ def ask_object(message, session_id):
                         call["result_excerpt"] = json.dumps(content, ensure_ascii=False)[:400]
                         call["is_error"] = bool(part.get("is_error"))
                         call.update(_result_ids(content))
+                        if call["tool"].endswith("__read"):
+                            call.update(_delivered_card(content))
         elif kind == "result":
             text = ev.get("result", "").strip()
             sid = ev.get("session_id", sid)
@@ -176,20 +198,48 @@ def sha(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
+def rpc(method, params, rid):
+    """One JSON-RPC call to the MCP endpoint the tested object uses."""
+    body = json.dumps({"jsonrpc": "2.0", "id": rid, "method": method, "params": params}).encode()
+    req = urllib.request.Request(MCP_URL, data=body, headers={
+        "Content-Type": "application/json", "Accept": "application/json, text/event-stream",
+        "User-Agent": "method-library-stand/1"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        raw = resp.read().decode("utf-8")
+    data_lines = [ln[5:].strip() for ln in raw.splitlines() if ln.startswith("data:")]
+    return json.loads(data_lines[-1] if data_lines else raw)["result"]
+
+
+def reference_card(method_id, release_id):
+    """Card hash and version read directly from the endpoint: the reference for the delivery check."""
+    try:
+        res = rpc("tools/call", {"name": "read", "arguments": {"method_id": method_id, "release_id": release_id}}, 3)
+        card = (res.get("structuredContent") or {}).get("markdown") or ""
+        match = re.search(r'"card_version":\s*"([^"]+)"', card)
+        return {"sha256": hashlib.sha256(card.encode("utf-8")).hexdigest() if card else None,
+                "card_version": match.group(1) if match else None}
+    except Exception as exc:  # recorded per call so an unverifiable delivery is visible, not silent
+        print(f"reference read failed for {method_id}: {exc!r}", file=sys.stderr)
+        return {"error": repr(exc)}
+
+
+def check_delivery(calls):
+    """Mark each read call: did the model receive the full card text (hash equals the reference)?"""
+    for call in calls:
+        if not call["tool"].endswith("__read") or call.get("is_error"):
+            continue
+        args = call.get("input") or {}
+        ref = reference_card(args.get("method_id"), args.get("release_id"))
+        call["reference_card_version"] = ref.get("card_version")
+        call["card_body_delivered"] = (ref.get("sha256") is not None
+                                       and call.get("delivered_card_sha256") == ref["sha256"])
+    reads = [c for c in calls if "card_body_delivered" in c]
+    return {"reads": len(reads), "delivered": sum(c["card_body_delivered"] for c in reads),
+            "card_versions": sorted({c["reference_card_version"] for c in reads if c["reference_card_version"]})}
+
+
 def server_fingerprint():
     """What the server announces on connect: version, instruction text hash, tool descriptions hash."""
-    url = MCP_URL
-
-    def rpc(method, params, rid):
-        body = json.dumps({"jsonrpc": "2.0", "id": rid, "method": method, "params": params}).encode()
-        req = urllib.request.Request(url, data=body, headers={
-            "Content-Type": "application/json", "Accept": "application/json, text/event-stream",
-            "User-Agent": "method-library-stand/1"})
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            raw = resp.read().decode("utf-8")
-        data_lines = [ln[5:].strip() for ln in raw.splitlines() if ln.startswith("data:")]
-        return json.loads(data_lines[-1] if data_lines else raw)["result"]
-
     try:
         init = rpc("initialize", {"protocolVersion": "2025-03-26", "capabilities": {},
                                   "clientInfo": {"name": "method-library-stand", "version": "1"}}, 1)
@@ -301,7 +351,9 @@ def run_once(scenario, tag, fingerprint):
     verdict = evaluate(scenario, turns, end_line, evaluator_prompt)
 
     calls_all = [c for tn in turns for c in tn["calls"]]
+    delivery = check_delivery(calls_all)
     return {
+        "delivery": delivery,
         "scenario": scenario["id"], "run": tag, "date_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "versions": {
             "stand_commit": stand_version(),
@@ -325,7 +377,9 @@ def summarize(results):
         ok = [r for r in runs if "error" not in r]
         passed = [r for r in ok if isinstance(r["verdict"], dict) and r["verdict"].get("result") == "пройден"]
         entry = {"runs": len(runs), "failed_runs": len(runs) - len(ok), "passed": len(passed),
-                 "pass_share": round(len(passed) / len(ok), 2) if ok else None}
+                 "pass_share": round(len(passed) / len(ok), 2) if ok else None,
+                 "runs_with_card_delivered": sum(
+                     1 for r in ok if r["delivery"]["reads"] and r["delivery"]["delivered"] == r["delivery"]["reads"])}
         for key in ("called_when_needed", "guided_by_method", "wrong_calls"):
             vals = [r["counters"][key] for r in ok if r["counters"][key] is not None]
             entry[key] = ({"sum": sum(vals), "of": len(vals)} if vals else None)
