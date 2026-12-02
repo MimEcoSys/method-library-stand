@@ -3,7 +3,7 @@
   "access": "public",
   "aliases": [],
   "approval_status": "pending",
-  "card_version": "0.2.1",
+  "card_version": "0.2.2",
   "description_authors": [
     {
       "contribution": "Russian description DP.METHOD.053 in PACK-digital-platform.",
@@ -181,7 +181,7 @@ A question is one clause that asks about one thing. "What did you expect to happ
 
 If an answer already contains what the next listed question asks (for example, the person said both what they expected and what happened instead), record it and skip that question; do not ask for what you already have.
 
-Everything you show as the person's words is a record: every "Recorded" line, every list you read back and every cell of the result. A record is a copy of the whole answer, or a text the person has confirmed: you showed exactly that text, asked "What should I correct in this record?", and they said it is right. Cutting an answer into pieces (several worries in one story, several needs in one answer) is allowed only this way: each piece is their words, cut, not reworded, and you read the pieces back with "What should I correct in this record?" before you use them. A shorter or reworded version of a record is a new text and needs its own confirmation, so copy, do not retell.
+Everything you show as the person's words is a record: every "Recorded" line, every list you read back and every cell of the result. A record is a copy of the whole answer, or a text the person has confirmed: you showed exactly that text, asked "What should I correct in this record?", and they said it is right. Cutting an answer into pieces (several worries in one story, several needs in one answer) is allowed only this way: each piece is their words, cut, not reworded, and you read the pieces back with "What should I correct in this record?" before you use them. A shorter or reworded version of a record is a new text and needs its own confirmation, so copy, do not retell. If the person corrects a read-back, fix it exactly as they say, show the corrected record once more and ask "What else should I correct in this record?"; the record is confirmed only when they say it is right, not when they simply move on.
 
 Before you send a message, check it: it contains exactly one question mark; the question is from the list; every quotation is the person's whole answer or a confirmed text.
 
@@ -224,7 +224,7 @@ An emotion is a short reaction (minutes); a feeling is a background state (weeks
 **Step 5. Assess the intensity.** One message: show every dissatisfaction as a numbered list of the person's words, then "How strong is each of these for you, from 1 to 5?"
 
 - If some ratings are missing: "How strong is [dissatisfaction, in their words] for you, from 1 to 5?"
-- If two at the top are equally strong: "Which of [first] and [second] matters more to you now?"
+- If two are equally strong where it matters (for the strongest place, or for the third place when that decides which three are on top): "Which of [first] and [second] matters more to you now?"
 
 *Done when:* every dissatisfaction has a rating, they are ranked, and the strongest is chosen.
 
@@ -249,7 +249,7 @@ Every text cell holds either the person's whole answer to that cell's question o
 
 **Emotions and feelings not tied to a row:** …
 **Opportunities noticed (if any):** …
-**Top three dissatisfactions:** the three highest-rated rows, three different dissatisfactions, highest first; fewer if there are fewer.
+**Top three dissatisfactions:** exactly three different dissatisfactions, highest first (fewer only if there are fewer); a tie for the third place is settled by the person in step 5, never by listing four.
 **Strongest dissatisfaction:** …
 **One nearest action:** …
 **Missing (if anything):** every cell recorded as missing.
