@@ -3,7 +3,7 @@
   "access": "public",
   "aliases": [],
   "approval_status": "pending",
-  "card_version": "0.2.0",
+  "card_version": "0.2.1",
   "description_authors": [
     {
       "contribution": "Russian description DP.METHOD.053 in PACK-digital-platform.",
@@ -192,7 +192,7 @@ Before you send a message, check it: it contains exactly one question mark; the 
 **Step 1. Collect the raw material.**
 
 - If the person has not told anything yet: "What has worried, irritated or troubled you over the last week?"
-- If they have (in the conversation so far or just now): record it and ask "What else has worried, irritated or troubled you over the last week?" Ask this at most twice.
+- If they have (in the conversation so far or just now): record it and ask "What else has worried, irritated or troubled you over the last week?" Ask this once; whatever the answer, go to the read-back.
 - Read-back: show the worries as a numbered list of pieces of their own words, then "What should I correct in this record?"
 
 *Done when:* the person has confirmed a list of their concrete worries.
@@ -217,8 +217,9 @@ The person may choose from the list or name their own. If one answer names sever
 
 - "What do you feel when you think about all this right now?"
 - After the answer: "What has been in the background over these weeks?"
+- Unless the person has already tied each emotion and feeling to a worry: show their two answers as quotations and the numbered list of worries, then "Which of these feelings goes with which worry?"
 
-An emotion is a short reaction (minutes); a feeling is a background state (weeks). If the person ties an emotion or a feeling to a particular worry, it goes into that row; otherwise it goes into the line under the table. Never use an emotion to explain a problem. If the person names none, record that and go on. *Done when:* emotions and feelings are recorded separately from dissatisfactions.
+An emotion is a short reaction (minutes); a feeling is a background state (weeks). Each emotion or feeling goes into the row of the worry the person tied it to; one that they tie to no worry goes into the line under the table. Never write a reference such as "see below" in a cell. Never use an emotion to explain a problem. If the person names none, record that and go on. *Done when:* emotions and feelings are recorded separately from dissatisfactions.
 
 **Step 5. Assess the intensity.** One message: show every dissatisfaction as a numbered list of the person's words, then "How strong is each of these for you, from 1 to 5?"
 
@@ -232,11 +233,15 @@ An emotion is a short reaction (minutes); a feeling is a background state (weeks
 - "What is one action you could take in the next day or two about [the strongest dissatisfaction, in their words]?"
 - Only if the action has no time or no concrete form yet: "When exactly would you do it?"
 
-Do not propose the action and do not judge whether it addresses the dissatisfaction: the person named it for the strongest one. *Done when:* the person has named one concrete, small action for the strongest dissatisfaction that they can do in the next day or two. Not knowing how to solve the problem yet is normal and does not block recording it.
+- Only if the action does not mention the strongest dissatisfaction: "How does this help with [the strongest dissatisfaction, in their words]?" Record the answer; if they now name a different action, that one is the action.
+
+Do not propose the action and do not judge their answer: the link between the action and the strongest dissatisfaction is theirs to state. *Done when:* the person has named one concrete, small action for the strongest dissatisfaction that they can do in the next day or two. Not knowing how to solve the problem yet is normal and does not block recording it.
 
 ## Result
 
-After the close, show the result in this form. That message is the filled form and nothing else: no question and no summary of yours. Fill every cell by copying the person's answers whole, or their confirmed texts; write labels in the language of the conversation.
+After the close, show the result in this form. That message is the filled form and nothing else: no question and no summary of yours. Write labels in the language of the conversation.
+
+Every text cell holds either the person's whole answer to that cell's question or a piece of an answer that you read back and they confirmed. Before you build the form, check each cell: if it would hold a piece of a longer answer that was never read back, read those pieces back first ("What should I correct in this record?") and show the form only after their answer. The intensity cell holds the number they gave, nothing else.
 
 | Problem: expected → happened instead | Role | Dissatisfaction (need affected) | Emotion / feeling | Intensity (1–5) |
 |---|---|---|---|---|
