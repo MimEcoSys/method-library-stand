@@ -3,7 +3,7 @@
   "access": "public",
   "aliases": [],
   "approval_status": "pending",
-  "card_version": "0.2.2",
+  "card_version": "0.2.3",
   "description_authors": [
     {
       "contribution": "Russian description DP.METHOD.053 in PACK-digital-platform.",
@@ -224,7 +224,7 @@ An emotion is a short reaction (minutes); a feeling is a background state (weeks
 **Step 5. Assess the intensity.** One message: show every dissatisfaction as a numbered list of the person's words, then "How strong is each of these for you, from 1 to 5?"
 
 - If some ratings are missing: "How strong is [dissatisfaction, in their words] for you, from 1 to 5?"
-- If two are equally strong where it matters (for the strongest place, or for the third place when that decides which three are on top): "Which of [first] and [second] matters more to you now?"
+- If two are equally strong where it matters (for the strongest place, or for the third place when that decides which three are on top): show the two as quotations, then "What makes one of these weigh more for you now than the other?" Do not ask "which: A or B?": a choice between named options is a closed question.
 
 *Done when:* every dissatisfaction has a rating, they are ranked, and the strongest is chosen.
 
